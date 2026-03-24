@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIsha Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   AIsha Pipeline — Light Design System
+   Warm ivory · Indigo accent · Clean & Pro
+═══════════════════════════════════════════ */
+
+:root {
+  /* Surfaces */
+  --bg:        #F5F3EE;
+  --s1:        #FFFFFF;
+  --s2:        #F0EDE6;
+  --s3:        #E8E4DC;
+  --sidebar:   #1B1D2E;
+
+  /* Accent — Indigo */
+  --a1:        #3B4FD8;
+  --a2:        #4F63F0;
+  --a3:        #7B8FFF;
+  --a-bg:      rgba(75,99,240,0.07);
+  --a-bd:      rgba(75,99,240,0.2);
+  --a-glow:    rgba(75,99,240,0.15);
+
+  /* Text */
+  --t1: #1A1825;
+  --t2: #3C3A52;
+  --t3: #8A879E;
+  --t4: #C0BDD0;
+
+  /* Borders */
+  --bd:  rgba(0,0,0,0.07);
+  --bd2: rgba(0,0,0,0.11);
+
+  /* Semantic */
+  --ok:  #0B916B;
+  --ok-bg: rgba(11,145,107,.07);
+  --warn: #A05E00;
+  --warn-bg: rgba(160,94,0,.07);
+  --err: #C4203C;
+  --err-bg: rgba(196,32,60,.07);
+
+  /* Shadows */
+  --sh-xs: 0 1px 3px rgba(0,0,0,0.05);
+  --sh-sm: 0 2px 8px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --sh-md: 0 4px 18px rgba(0,0,0,0.09),0 1px 4px rgba(0,0,0,0.04);
+
+  /* Legacies kept so JS still works */
+  --navy-1:#F5F3EE; --navy-2:#F0EDE6; --navy-3:#E8E4DC; --navy-4:#DDD9CE;
+  --blue-1:#2C3EBE; --blue-2:#3B4FD8; --blue-3:#4F63F0; --blue-4:#3040B8;
+  --blue-glow:rgba(75,99,240,0.15);
+  --glass:rgba(0,0,0,0.025); --glass-bd:rgba(0,0,0,0.07); --glass-bd2:rgba(75,99,240,0.18);
+  --text-1:#1A1825; --text-2:#3C3A52; --text-3:#8A879E;
+  --success:#0B916B; --warning:#A05E00; --danger:#C4203C;
+  --font:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; --mono:'DM Mono',monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  font-family:var(--font);
+  color:var(--t2);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Subtle mesh gradient */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 0%,   rgba(180,210,255,.22) 0%,transparent 55%),
+    radial-gradient(ellipse 65% 75% at 88% 95%,  rgba(255,218,160,.18) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 50% at 75% 25%,  rgba(195,240,215,.14) 0%,transparent 50%),
+    radial-gradient(ellipse 45% 55% at 5%  88%,  rgba(235,195,255,.10) 0%,transparent 50%);
+}
+/* Fine dot grid */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(75,99,240,.055) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ── LAYOUT ── */
+.app{
+  position:relative;z-index:1;
+  max-width:1100px;
+  margin:0 auto;
+  margin-left:180px;
+  padding:0 24px 60px;
+}
+
+/* ── SIDEBAR ── */
+.tab-nav{
+  position:fixed;left:0;top:0;bottom:0;width:180px;
+  z-index:200;
+  display:flex;flex-direction:column;
+  background:var(--sidebar);
+  border-right:1px solid rgba(255,255,255,0.055);
+  padding:0;
+  overflow:visible;
+}
+.tab-nav-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding:18px 10px 8px;
+  display:flex;flex-direction:column;
+  gap:3px;
+  min-height:0;
+}
+.tab-nav::-webkit-scrollbar{width:3px;}
+.tab-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px;}
+
+.tab-btn{
+  display:block;width:100%;
+  background:transparent;border:none;
+  border-left:3px solid transparent;
+  border-radius:0 8px 8px 0;
+  padding:11px 13px;
+  font-family:var(--font);font-weight:700;font-size:.68rem;
+  color:rgba(255,255,255,.38);
+  letter-spacing:.06em;text-transform:uppercase;
+  text-align:left;cursor:pointer;
+  transition:all .16s ease;
+  white-space:normal;line-height:1.35;
+}
+.tab-btn:hover{
+  color:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.055);
+  border-left-color:rgba(75,99,240,.45);
+}
+.tab-btn.active{
+  color:#fff;
+  background:rgba(75,99,240,.18);
+  border-left-color:var(--a2);
+}
+
+/* ── STICKY HEADER ── */
+#sticky-top{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,243,238,.92);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid var(--bd);
+  box-shadow:0 1px 8px rgba(0,0,0,0.05);
+  margin:0 -24px;
+  padding:0 24px;
+}
+#header{
+  display:flex;align-items:center;gap:16px;
+  padding:14px 0 13px;
+}
+#logo{
+  width:46px;height:46px;border-radius:12px;
+  object-fit:cover;flex-shrink:0;
+  box-shadow:0 0 0 2px rgba(75,99,240,.2),0 4px 14px rgba(75,99,240,.25);
+}
+#header-text{
+  display:flex;flex-direction:column;gap:3px;
+}
+#site-title{
+  font-family:'Roboto',sans-serif;
+  font-size:1.65rem;font-weight:700;
+  color:var(--t1);letter-spacing:-.02em;line-height:1.1;
+}
+#site-title span{color:var(--a2);}
+#site-sub{
+  font-family:'Roboto',sans-serif;font-weight:400;
+  font-size:.82rem;color:var(--t3);
+  letter-spacing:.06em;margin-top:0;
+  text-transform:none;
+}
+
+/* ── TABS WRAP ── */
+.tab-content{display:none;padding:26px 0 40px;animation:fadeUp .2s ease;}
+.tab-content.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.tabs-wrap{background:none;border:none;margin-top:0;}
+
+/* ── SECTION TITLES ── */
+.sec-title{
+  font-size:.67rem;font-weight:700;color:var(--t3);
+  text-transform:uppercase;letter-spacing:.12em;
+  margin:22px 0 11px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-title::before{
+  content:'';display:block;
+  width:18px;height:2px;
+  background:linear-gradient(90deg,var(--a2),var(--a3));
+  border-radius:2px;flex-shrink:0;
+}
+.sec-divider{border:none;border-top:1px solid var(--bd);margin:20px 0;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--s1);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:16px 18px;margin-bottom:12px;
+  box-shadow:var(--sh-sm);
+  transition:box-shadow .18s;
+}
+.card:hover{box-shadow:var(--sh-md);}
+
+/* ── RADIO GROUP ── */
+.radio-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;}
+.radio-item{position:relative;}
+.radio-item input{position:absolute;opacity:0;width:0;height:0;}
+.radio-label{
+  display:block;
+  background:var(--s1);border:1.5px solid var(--bd2);
+  border-radius:9px;padding:9px 16px;
+  color:var(--t2);font-family:var(--font);font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all .16s;
+  box-shadow:var(--sh-xs);
+}
+.radio-item input:checked + .radio-label{
+  background:var(--a-bg);border-color:var(--a2);color:var(--a1);
+  box-shadow:0 0 0 3px var(--a-glow);
+}
+.radio-label:hover{border-color:var(--a-bd);color:var(--t1);box-shadow:var(--sh-sm);}
+
+/* ── INPUTS ── */
+label{
+  display:block;font-size:.67rem;font-weight:700;
+  color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;
+}
+input[type=text],input[type=password],input[type=number],textarea{
+  width:100%;
+  background:var(--s1);
+  border:1.5px solid var(--bd2);border-radius:8px;
+  color:var(--t1);font-family:var(--mono);font-size:.85rem;
+  padding:9px 12px;
+  transition:border-color .16s,box-shadow .16s;
+  caret-color:var(--a2);
+  box-shadow:var(--sh-xs);
+}
+input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,textarea:focus{
+  outline:none;border-color:var(--a2);
+  box-shadow:0 0 0 3px var(--a-glow);
+  background:#fff;
+}
+::placeholder{color:var(--t4);}
+.field{margin-bottom:14px;}
+.row{display:flex;gap:12px;}
+.row>.field{flex:1;}
+
+/* ── SLIDER ── */
+.slider-wrap{margin-bottom:14px;}
+.slider-wrap label{margin-bottom:7px;}
+.slider-row{display:flex;align-items:center;gap:12px;}
+input[type=range]{flex:1;accent-color:var(--a2);height:4px;cursor:pointer;}
+.slider-val{
+  font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--a1);
+  min-width:40px;text-align:center;
+  background:var(--a-bg);border:1px solid var(--a-bd);
+  border-radius:6px;padding:3px 8px;
+}
+
+/* ── CHECKBOX ── */
+.check-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:pointer;}
+.check-item input[type=checkbox]{
+  width:15px;height:15px;flex-shrink:0;margin-top:2px;
+  accent-color:var(--a2);cursor:pointer;
+}
+.check-label{font-size:.79rem;font-weight:500;color:var(--t2);text-transform:none;letter-spacing:.01em;}
+.check-info{font-size:.66rem;color:var(--t3);margin-top:3px;font-family:var(--mono);}
+
+/* ── FILE UPLOAD ── */
+.file-drop{
+  background:var(--s2);
+  border:2px dashed var(--bd2);
+  border-radius:12px;padding:20px;text-align:center;
+  cursor:pointer;transition:all .18s;position:relative;
+}
+.file-drop:hover{border-color:var(--a2);background:var(--a-bg);}
+.file-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.file-name{font-family:var(--mono);font-size:.78rem;color:var(--a1);margin-top:6px;font-weight:500;}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  border:none;border-radius:9px;
+  font-family:var(--font);font-weight:700;font-size:.76rem;letter-spacing:.06em;
+  color:#fff;padding:11px 26px;
+  box-shadow:0 3px 14px rgba(75,99,240,.3),0 1px 3px rgba(75,99,240,.18);
+  cursor:pointer;transition:all .16s;text-transform:uppercase;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(75,99,240,.38);}
+.btn-primary:active{transform:translateY(0);}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+.btn-secondary{
+  background:var(--s1);border:1.5px solid var(--bd2);
+  border-radius:8px;
+  font-family:var(--font);font-weight:700;font-size:.72rem;
+  color:var(--t2);letter-spacing:.04em;padding:9px 18px;
+  cursor:pointer;transition:all .16s;text-transform:uppercase;
+  box-shadow:var(--sh-xs);
+}
+.btn-secondary:hover{border-color:var(--a2);color:var(--a1);box-shadow:0 0 0 3px var(--a-glow);}
+
+.btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+
+/* ── STATUS BADGE ── */
+.status-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:.74rem;padding:5px 14px;
+  border-radius:99px;
+  background:var(--s1);border:1.5px solid var(--bd2);color:var(--t3);
+  box-shadow:var(--sh-xs);
+}
+.status-badge.running{color:var(--warn);border-color:rgba(160,94,0,.22);background:var(--warn-bg);}
+.status-badge.done{color:var(--ok);border-color:rgba(11,145,107,.22);background:var(--ok-bg);}
+.status-badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+.status-badge.running .dot{animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── LOG BOX ── */
+#log-box{
+  background:#131220;border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;padding:14px;
+  font-family:var(--mono);font-size:.74rem;color:#8B9FFF;
+  line-height:1.7;height:190px;overflow-y:auto;
+  white-space:pre-wrap;word-break:break-all;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.22);
+}
+#log-box::-webkit-scrollbar{width:4px;}
+#log-box::-webkit-scrollbar-thumb{background:rgba(75,99,240,.35);border-radius:4px;}
+
+/* ── NOTIFY ── */
+#notify-box{
+  background:var(--ok-bg);border:1.5px solid rgba(11,145,107,.2);
+  border-radius:9px;padding:12px 16px;
+  font-family:var(--mono);font-size:.8rem;color:var(--ok);
+  white-space:pre-line;display:none;margin-bottom:14px;
+}
+
+/* ── STATS ── */
+.stats-grid{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.stat-chip{
+  flex:1;min-width:90px;
+  background:var(--s1);border:1px solid var(--bd);
+  border-radius:11px;padding:10px 12px;text-align:center;
+  box-shadow:var(--sh-sm);
+}
+.stat-num{font-family:var(--mono);font-size:1.42rem;font-weight:500;color:var(--a2);}
+.stat-lbl{font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;}
+.stat-chip.approved .stat-num{color:var(--ok);}
+.stat-chip.filtered  .stat-num{color:var(--warn);}
+.stat-chip.rejected  .stat-num{color:var(--err);}
+
+/* ── TABLE ── */
+.preview-wrap{overflow-x:auto;border-radius:11px;border:1px solid var(--bd);box-shadow:var(--sh-sm);}
+table{width:100%;border-collapse:collapse;font-size:.76rem;}
+th{
+  background:var(--s2);padding:9px 14px;text-align:left;
+  font-size:.63rem;color:var(--t3);text-transform:uppercase;
+  letter-spacing:.08em;font-family:var(--font);font-weight:700;
+  border-bottom:1px solid var(--bd);
+}
+td{
+  padding:8px 14px;border-bottom:1px solid var(--bd);
+  color:var(--t2);background:var(--s1);
+  max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--a-bg);}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-family:var(--mono);font-size:.64rem;font-weight:600;}
+.badge-approved{background:var(--ok-bg);color:var(--ok);}
+.badge-pending {background:var(--warn-bg);color:var(--warn);}
+.badge-rejected{background:var(--err-bg);color:var(--err);}
+.badge-filtered{background:rgba(138,135,158,.1);color:var(--t3);}
+.badge-error   {background:var(--err-bg);color:var(--err);}
+
+/* ── REVIEW ── */
+.review-nav{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.review-idx{font-family:var(--mono);font-size:.82rem;color:var(--a2);flex:1;text-align:center;font-weight:600;}
+.review-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:16px;}
+@media(max-width:700px){.review-grid{grid-template-columns:1fr;}}
+#rev-audio{width:100%;accent-color:var(--a2);}
+.rev-text{
+  background:var(--s1);border:1.5px solid var(--bd2);
+  border-radius:9px;padding:12px;
+  font-family:var(--mono);font-size:.82rem;color:var(--t1);
+  min-height:80px;resize:vertical;width:100%;box-shadow:var(--sh-xs);
+}
+.rev-meta{font-family:var(--mono);font-size:.72rem;color:var(--t3);white-space:pre-line;margin-top:8px;}
+
+/* ── FILES LIST ── */
+.file-list{display:flex;flex-direction:column;gap:7px;}
+.file-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--s1);border:1px solid var(--bd);
+  border-radius:10px;padding:9px 14px;box-shadow:var(--sh-xs);
+  transition:box-shadow .16s;
+}
+.file-item:hover{box-shadow:var(--sh-sm);}
+.file-item-name{font-family:var(--mono);font-size:.78rem;color:var(--a1);font-weight:500;}
+.file-item-size{font-family:var(--mono);font-size:.66rem;color:var(--t3);}
+.file-item-dl{
+  background:transparent;border:1.5px solid var(--a-bd);
+  border-radius:6px;padding:3px 11px;
+  font-size:.66rem;color:var(--a1);cursor:pointer;text-decoration:none;
+  transition:all .14s;font-weight:600;
+}
+.file-item-dl:hover{background:var(--a2);color:#fff;border-color:var(--a2);}
+.file-item-del{
+  background:transparent;border:1.5px solid rgba(196,32,60,.28);
+  border-radius:6px;padding:3px 9px;
+  font-size:.78rem;color:var(--err);cursor:pointer;
+  transition:all .14s;line-height:1;
+}
+.file-item-del:hover{background:var(--err);color:#fff;border-color:var(--err);}
+
+/* ── HF STATUS ── */
+.hf-status{
+  background:var(--s1);border:1px solid var(--bd);
+  border-radius:10px;padding:14px;font-family:var(--mono);font-size:.78rem;
+  color:var(--t2);min-height:80px;white-space:pre-line;margin-top:12px;
+  box-shadow:var(--sh-xs);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--s2);}
+::-webkit-scrollbar-thumb{background:rgba(75,99,240,.22);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(75,99,240,.4);}
+
+/* ── PASSWORD WRAP ── */
+.pass-wrap{position:relative;display:flex;align-items:center;}
+.pass-wrap input{flex:1;padding-right:40px;}
+.eye-btn{
+  position:absolute;right:10px;
+  background:transparent;border:none;cursor:pointer;
+  font-size:1rem;color:var(--t3);padding:0;line-height:1;transition:color .14s;
+}
+.eye-btn:hover{color:var(--a2);}
+.eye-btn.open{color:var(--a2);}
+
+.src-row{display:none;} .src-row.show{display:flex;}
+.v1-only,.v2-only,.v3-only{display:none;}
+
+/* ── DARK MODE ─────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:      #0E0F1A;
+  --s1:      #161728;
+  --s2:      #1C1E30;
+  --s3:      #222438;
+  --sidebar: #0A0B14;
+
+  --t1: #F0EEFF;
+  --t2: #B8B5D0;
+  --t3: #6B688A;
+  --t4: #3D3B55;
+
+  --bd:  rgba(255,255,255,0.07);
+  --bd2: rgba(255,255,255,0.11);
+
+  --a-bg:  rgba(75,99,240,0.15);
+  --a-bd:  rgba(75,99,240,0.35);
+  --a-glow:rgba(75,99,240,0.2);
+
+  --ok-bg:   rgba(11,145,107,0.12);
+  --warn-bg: rgba(160,94,0,0.12);
+  --err-bg:  rgba(196,32,60,0.12);
+
+  --sh-xs: 0 1px 3px rgba(0,0,0,0.3);
+  --sh-sm: 0 2px 8px rgba(0,0,0,0.4),0 1px 2px rgba(0,0,0,0.2);
+  --sh-md: 0 4px 18px rgba(0,0,0,0.5),0 1px 4px rgba(0,0,0,0.2);
+}
+
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 0%,  rgba(79,99,240,.12) 0%,transparent 55%),
+    radial-gradient(ellipse 65% 75% at 88% 95%, rgba(120,80,255,.08) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 50% at 75% 25%, rgba(40,180,120,.06) 0%,transparent 50%),
+    radial-gradient(ellipse 45% 55% at 5%  88%, rgba(180,80,200,.05) 0%,transparent 50%);
+}
+[data-theme="dark"] body::after {
+  background-image:radial-gradient(circle,rgba(255,255,255,.025) 1px,transparent 1px);
+}
+[data-theme="dark"] #sticky-top {
+  background: rgba(14,15,26,0.92);
+}
+[data-theme="dark"] #log-box {
+  background: #0A0B14;
+  border-color: rgba(255,255,255,0.06);
+}
+[data-theme="dark"] .tab-nav {
+  background: #0A0B14;
+  border-right-color: rgba(255,255,255,0.06);
+}
+[data-theme="dark"] th {
+  background: var(--s2);
+}
+[data-theme="dark"] td {
+  background: var(--s1);
+  border-bottom-color: var(--bd);
+}
+[data-theme="dark"] input[type=text],
+[data-theme="dark"] input[type=password],
+[data-theme="dark"] input[type=number],
+[data-theme="dark"] textarea {
+  background: var(--s2);
+  color: var(--t1);
+}
+[data-theme="dark"] input[type=text]:focus,
+[data-theme="dark"] input[type=password]:focus,
+[data-theme="dark"] input[type=number]:focus,
+[data-theme="dark"] textarea:focus {
+  background: var(--s1);
+}
+[data-theme="dark"] .rev-text {
+  background: var(--s2);
+  color: var(--t1);
+}
+[data-theme="dark"] .file-drop {
+  background: var(--s2);
+}
+
+/* Sidebar bottom panel */
+.sidebar-bottom {
+  flex-shrink: 0;
+  padding: 10px 8px 14px;
+  overflow: visible;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+.sb-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.45);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.sb-icon-btn:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); }
+.sb-icon-btn.danger:hover { background: rgba(196,32,60,0.12); color: #ff6b85; }
+
+/* Til tanlash dropdown */
+.lang-wrap {
+  position: relative;
+  flex: 1;
+}
+.lang-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: var(--font);
+  font-size: .7rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all .15s;
+}
+.lang-trigger:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.lang-trigger .arrow { margin-left:2px; font-size: .55rem; opacity: .5; }
+.lang-flag { display:inline-flex; align-items:center; line-height:1; flex-shrink:0; }
+.lang-flag svg, .lf svg { border-radius:2px; display:block; width:20px; height:14px; overflow:hidden; }
+.lf { display:inline-flex; align-items:center; flex-shrink:0; }
+
+.lang-dropdown {
+  position: fixed;
+  min-width: 160px;
+  background: #1C1E30;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  display: none;
+  z-index: 9999;
+}
+.lang-dropdown.open { display: block; }
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  font-family: var(--font);
+  font-size: .78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  transition: background .13s;
+  text-align: left;
+}
+.lang-option:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.lang-option.active { color: #fff; }
+.lang-option .check { margin-left: auto; color: var(--a2); font-size: .8rem; opacity: 0; }
+.lang-option.active .check { opacity: 1; }
+
+</style>
+</head>
+<body>
+<div class="tabs-wrap"><div class="tab-nav">
+  <div class="tab-nav-scroll">
+    <button class="tab-btn active" onclick="switchTab(0)">1 · Pipeline &amp; Manba</button>
+    <button class="tab-btn" onclick="switchTab(1)">2 · Filtrlar</button>
+    <button class="tab-btn" onclick="switchTab(2)">3 · Natija Formati</button>
+    <button class="tab-btn" onclick="switchTab(3)">4 · Ishga tushur</button>
+    <button class="tab-btn" onclick="switchTab(4)">5 · HuggingFace Push</button>
+    <button class="tab-btn" onclick="switchTab(5)">6 · Augmentation</button>
+    <button class="tab-btn" onclick="switchTab(6)">7 · Mapping</button>
+    <button class="tab-btn" onclick="switchTab(7)">8 · Training</button>
+  </div>
+  <div class="sidebar-bottom">
+    <!-- Logout icon -->
+    <button class="sb-icon-btn danger" onclick="location.href='/logout'" id="logout-btn" title="Chiqish">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </button>
+    <!-- Theme icon -->
+    <button class="sb-icon-btn" onclick="toggleTheme()" id="theme-btn" title="Dark/Light">
+      <span id="theme-icon">🌙</span>
+    </button>
+    <!-- Til tanlash -->
+    <div class="lang-wrap">
+      <button class="lang-trigger" onclick="toggleLangDropdown()" id="lang-trigger">
+        <span class="lang-flag" id="lang-flag"><svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="4.67" fill="#0099B5"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#1EB53A"/><rect y="4.27" width="20" height="0.8" fill="#CE1126"/><rect y="8.93" width="20" height="0.8" fill="#CE1126"/><circle cx="3.2" cy="2.33" r="1.5" fill="#FFFFFF"/><circle cx="3.9" cy="2.33" r="1.5" fill="#0099B5"/><circle cx="6.0" cy="1.0" r="0.38" fill="#FFFFFF"/><circle cx="6.8" cy="1.7" r="0.38" fill="#FFFFFF"/><circle cx="7.1" cy="2.6" r="0.38" fill="#FFFFFF"/><circle cx="6.8" cy="3.5" r="0.38" fill="#FFFFFF"/><circle cx="6.0" cy="4.1" r="0.38" fill="#FFFFFF"/><circle cx="5.1" cy="4.1" r="0.38" fill="#FFFFFF"/><circle cx="4.4" cy="3.5" r="0.38" fill="#FFFFFF"/><circle cx="4.1" cy="2.6" r="0.38" fill="#FFFFFF"/><circle cx="4.4" cy="1.7" r="0.38" fill="#FFFFFF"/><circle cx="5.1" cy="1.0" r="0.38" fill="#FFFFFF"/><circle cx="5.55" cy="0.3" r="0.38" fill="#FFFFFF"/><circle cx="6.55" cy="0.3" r="0.38" fill="#FFFFFF"/></svg></span>
+        <span id="lang-name">O'zbek</span>
+        <span class="arrow">&#9660;</span>
+      </button>
+      <div class="lang-dropdown" id="lang-dropdown">
+        <button class="lang-option active" onclick="setLang('uz')" id="lang-uz">
+          <span class="lf"><svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="4.67" fill="#0099B5"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#1EB53A"/><rect y="4.27" width="20" height="0.8" fill="#CE1126"/><rect y="8.93" width="20" height="0.8" fill="#CE1126"/><circle cx="3.2" cy="2.33" r="1.5" fill="#FFFFFF"/><circle cx="3.9" cy="2.33" r="1.5" fill="#0099B5"/><circle cx="6.0" cy="1.0" r="0.38" fill="#FFFFFF"/><circle cx="6.8" cy="1.7" r="0.38" fill="#FFFFFF"/><circle cx="7.1" cy="2.6" r="0.38" fill="#FFFFFF"/><circle cx="6.8" cy="3.5" r="0.38" fill="#FFFFFF"/><circle cx="6.0" cy="4.1" r="0.38" fill="#FFFFFF"/><circle cx="5.1" cy="4.1" r="0.38" fill="#FFFFFF"/><circle cx="4.4" cy="3.5" r="0.38" fill="#FFFFFF"/><circle cx="4.1" cy="2.6" r="0.38" fill="#FFFFFF"/><circle cx="4.4" cy="1.7" r="0.38" fill="#FFFFFF"/><circle cx="5.1" cy="1.0" r="0.38" fill="#FFFFFF"/><circle cx="5.55" cy="0.3" r="0.38" fill="#FFFFFF"/><circle cx="6.55" cy="0.3" r="0.38" fill="#FFFFFF"/></svg></span> O'zbek
+          <span class="check">&#10003;</span>
+        </button>
+        <button class="lang-option" onclick="setLang('en')" id="lang-en">
+          <span class="lf"><svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="14" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.6"/><path d="M10 0V14M0 7H20" stroke="#fff" stroke-width="4"/><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.4"/></svg></span> English
+          <span class="check">&#10003;</span>
+        </button>
+        <button class="lang-option" onclick="setLang('ru')" id="lang-ru">
+          <span class="lf"><svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="4.67" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/></svg></span> Русский
+          <span class="check">&#10003;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="app">
+
+<!-- STICKY TOP: HEADER + TABS NAV -->
+<div id="sticky-top">
+<div id="header">
+  <img id="logo" src="data:image/png;base64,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" alt="AI" onerror="this.style.display='none'">
+  <div id="header-text">
+    <div id="site-title"><span>AI</span>sha Pipeline</div>
+    <div id="site-sub">Powered by AIsha Group &middot; AIsha Model &middot; Aisha v2 Model</div>
+  </div>
+
+</div>
+
+
+
+  <!-- ══════════════════════════════════════════
+       TAB 1: Pipeline & Manba
+  ══════════════════════════════════════════ -->
+  <div class="tab-content active">
+    <div class="sec-title" data-i18n="pipeline_title">Pipeline tanlang</div>
+    <div class="radio-group" id="pipeline-radio">
+      <div class="radio-item">
+        <input type="radio" name="pipeline" id="p1" value="Yo'l 1 — AIsha Model">
+        <label class="radio-label" for="p1">🔵 Yo'l 1 — AIsha Model</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" name="pipeline" id="p2" value="Yo'l 2 — Aisha v2 Model" checked>
+        <label class="radio-label" for="p2">🟣 Yo'l 2 — Aisha v2 Model</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" name="pipeline" id="p3" value="Yo'l 3 — JSON Filter">
+        <label class="radio-label" for="p3">🟡 Yo'l 3 — JSON Filter</label>
+      </div>
+    </div>
+
+    <!-- API Keys -->
+    <div class="card" id="row-gemini-key">
+      <div class="field">
+        <label>🔑 Model API Key</label>
+        <div class="pass-wrap">
+          <input type="password" id="gemini-api-key" placeholder="AIza... (har safar kiriting)">
+          <button class="eye-btn" onclick="toggleEye('gemini-api-key',this)" tabindex="-1">👁</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="row-aisha-key" style="display:none">
+      <div class="field">
+        <label>🔑 AIsha STT API Key (Yo'l 1)</label>
+        <div class="pass-wrap">
+          <input type="password" id="aisha-api-key" placeholder="x-api-key qiymatini kiriting...">
+          <button class="eye-btn" onclick="toggleEye('aisha-api-key',this)" tabindex="-1">👁</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="source_title">Audio manba</div>
+
+    <div class="radio-group" id="source-radio">
+      <div class="radio-item">
+        <input type="radio" name="source" id="s1" value="YouTube URL">
+        <label class="radio-label" for="s1">▶️ YouTube URL</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" name="source" id="s2" value="JSON URL fayl">
+        <label class="radio-label" for="s2">📄 JSON URL fayl</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" name="source" id="s3" value="HuggingFace Dataset">
+        <label class="radio-label" for="s3">🤗 HuggingFace Dataset</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" name="source" id="s4" value="Local papka" checked>
+        <label class="radio-label" for="s4">📁 Local papka</label>
+      </div>
+    </div>
+
+    <div id="src-yt" class="src-row" style="display:none">
+      <div class="field" style="flex:1">
+        <label>YouTube URL</label>
+        <input type="text" id="yt-url" placeholder="https://youtube.com/watch?v=...">
+      </div>
+    </div>
+
+    <div id="src-json" style="display:none">
+      <div class="field">
+        <label>📄 JSON fayl yuklang</label>
+        <div class="file-drop" id="json-drop">
+          <div style="color:var(--text-3);font-size:.82rem;">Faylni bu yerga tashlang yoki bosing</div>
+          <input type="file" id="json-file" accept=".json">
+          <div class="file-name" id="json-fname">Fayl tanlanmagan</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="src-hf" style="display:none">
+      <div class="field">
+        <label>Dataset nomi yoki URL</label>
+        <input type="text" id="hf-name"
+               placeholder="Saidakbar01/safar  yoki  https://huggingface.co/datasets/...">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Config / Subset <span style="color:var(--text-3);font-weight:400;text-transform:none">(ixtiyoriy: uz, en, ...)</span></label>
+          <input type="text" id="hf-config" placeholder="masalan: uz  yoki  en">
+        </div>
+
+      </div>
+      <div class="field">
+        <label>🔑 HuggingFace Token <span style="color:var(--text-3);font-weight:400;text-transform:none">(private dataset uchun)</span></label>
+        <div class="pass-wrap">
+          <input type="password" id="hf-dataset-token" placeholder="hf_xxxx... (public uchun bo'sh qoldiring)">
+          <button class="eye-btn" onclick="toggleEye('hf-dataset-token',this)" tabindex="-1">👁</button>
+        </div>
+      </div>
+      <input type="hidden" id="hf-split" value="train">
+    </div>
+
+    <div id="src-local">
+      <div class="field">
+        <label>📁 Papka tanlang</label>
+        <div class="file-drop" id="local-drop" onclick="document.getElementById('local-folder-input').click()"
+             style="cursor:pointer;text-align:left;padding:12px 16px;display:flex;align-items:center;gap:12px">
+          <div style="font-size:1.4rem">📁</div>
+          <div>
+            <div style="color:var(--text-2);font-size:.82rem;font-weight:600" id="local-drop-label">
+              Papkani tanlash uchun bosing
+            </div>
+            <div style="color:var(--text-3);font-size:.7rem;margin-top:2px" id="local-drop-sub">
+              Audio fayllar (.wav, .mp3, .ogg, .flac, .m4a) bo'lgan papkani tanlang
+            </div>
+          </div>
+          <input type="file" id="local-folder-input"
+                 webkitdirectory mozdirectory directory multiple
+                 style="display:none"
+                 onchange="onLocalFolderSelect(this)">
+        </div>
+        <!-- hidden input — server uchun papka yo'li -->
+        <input type="text" id="local-dir" style="display:none">
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 2: Filtrlar
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="sec-title" data-i18n="filter_title">Shovqin Kamaytirish</div>
+    <div class="card">
+      <label class="check-item">
+        <input type="checkbox" id="noise-reduce" checked>
+        <div><div class="check-label">🔇 Noise Reduction yoqish</div>
+             <div class="check-info">Har bir audio segmentdan orqa fon shovqinini kamaytiradi</div></div>
+      </label>
+      <div class="slider-wrap" style="margin-top:10px">
+        <label>Kuch (0.1=yengil — 1.0=maksimal)</label>
+        <div class="slider-row">
+          <input type="range" id="noise-strength" min="0.1" max="1.0" value="0.75" step="0.05"
+                 oninput="document.getElementById('noise-strength-val').textContent=parseFloat(this.value).toFixed(2)">
+          <div class="slider-val" id="noise-strength-val">0.75</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="chunk_title">Audio Chunk Uzunligi</div>
+    <div class="row">
+      <div class="slider-wrap" style="flex:1">
+        <label>Minimal uzunlik (s)</label>
+        <div class="slider-row">
+          <input type="range" id="dur-min" min="1" max="15" value="3" step="1" oninput="document.getElementById('dur-min-val').textContent=this.value">
+          <div class="slider-val" id="dur-min-val">3</div>
+        </div>
+      </div>
+      <div class="slider-wrap" style="flex:1">
+        <label>Maksimal uzunlik (s)</label>
+        <div class="slider-row">
+          <input type="range" id="dur-max" min="10" max="60" value="30" step="1" oninput="document.getElementById('dur-max-val').textContent=this.value">
+          <div class="slider-val" id="dur-max-val">30</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="smart_title">Model Aqlli Filtrlari</div>
+    <div class="card">
+      <label class="check-item">
+        <input type="checkbox" id="filter-music" checked>
+        <div><div class="check-label">🎵 Fon musiqali audiolarni o'chirish</div>
+             <div class="check-info">Orqa fonda musiqa yoki kuchli shovqin bor bo'lsa — filtrlanadi</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-multi" checked>
+        <div><div class="check-label">👥 Ko'p kishi gapirayotgan audiolarni o'chirish</div>
+             <div class="check-info">STT dataset uchun bitta ovoz bo'lishi kerak</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-noisy">
+        <div><div class="check-label">🔊 Juda shovqinli audiolarni o'chirish</div>
+             <div class="check-info">Atrofdagi shovqin juda baland bo'lsa filtrlanadi</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-silence" checked>
+        <div><div class="check-label">🤫 Uzoq sukut bo'lagini o'chirish</div>
+             <div class="check-info">Audioning ko'p qismi sukunat bo'lsa filtrlanadi</div></div>
+      </label>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="norm_title">Matnni Normallashtirish qoidalari</div>
+    <div class="card">
+      <label class="check-item">
+        <input type="checkbox" id="filter-capitalize" checked>
+        <div><div class="check-label">Aa  Birinchi harfni katta bilan yozish</div>
+             <div class="check-info">Har bir gapning birinchi so'zi doim katta harf bilan boshlanadi</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-num-words" checked>
+        <div><div class="check-label">1→bir  Raqamlarni so'z bilan yozish</div>
+             <div class="check-info">Barcha raqamlar tekst holatida yoziladi</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-latin-only" checked>
+        <div><div class="check-label">Aa  Faqat lotin yozuvida bo'lsin</div>
+             <div class="check-info">Boshqa tildagi yozuvlar lotin alifbosiga o'tkaziladi</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-no-translate" checked>
+        <div><div class="check-label">🚫  Tarjima qilmaslik</div>
+             <div class="check-info">Asl audio tili holatida transcription qilinadi</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-no-noise-tags" checked>
+        <div><div class="check-label">🏷️  Shovqin teglarini o'chirish</div>
+             <div class="check-info">Kulgu, it ovozi va shunga o'xshash teglarni qo'shmaslik</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="filter-no-repeat-prompt" checked>
+        <div><div class="check-label">🔄  Buyruqlarni qayta yozmaslik</div>
+             <div class="check-info">Model ko'rsatmalarni transcription ichiga yozmasin</div></div>
+      </label>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="meta_title">Aisha v2 model metadata filtri</div>
+    <div style="font-size:.7rem;color:var(--text-3);font-family:var(--mono);margin-bottom:10px;">
+      Metadatadagi xato va nomaqbul matnlarni tozalash. Yoqilgan holatda pipeline davomida avtomatik qo'llaniladi.
+    </div>
+    <div class="card">
+      <label class="check-item">
+        <input type="checkbox" id="norm-capitalize" checked>
+        <div><div class="check-label">1️⃣ &nbsp;Birinchi harfni katta bilan yozish</div>
+             <div class="check-info">Har bir gapning birinchi so'zi katta harf bilan boshlanadi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-num-words" checked>
+        <div><div class="check-label">2️⃣ &nbsp;Raqamlarni so'z bilan yozish</div>
+             <div class="check-info">Raqamlar tekst holatida yoziladi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-apostrophe" checked>
+        <div><div class="check-label">3️⃣ &nbsp;Apostrofni to'g'rilash</div>
+             <div class="check-info">ʻ va ʼ → standart ' apostrofi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-duplicate" checked>
+        <div><div class="check-label">4️⃣ &nbsp;Takrorlangan matnni o'chirish</div>
+             <div class="check-info">Matn ikki marta yozilgan bo'lsa biri o'chiriladi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-punct">
+        <div><div class="check-label">5️⃣ &nbsp;Tinish belgisi qo'shish</div>
+             <div class="check-info">Gap oxirida . ! ? bo'lmasa nuqta qo'yiladi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-quotes" checked>
+        <div><div class="check-label">6️⃣ &nbsp;Qo'shtirnoqlarni to'g'rilash</div>
+             <div class="check-info">" " va ' ' → standart " belgisi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-sentence-case" checked>
+        <div><div class="check-label">7️⃣ &nbsp;Gap ichida kichik harfni to'g'rilash</div>
+             <div class="check-info">. ! ? dan keyin katta harf.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-double-space" checked>
+        <div><div class="check-label">8️⃣ &nbsp;Qo'sh bo'shliqlarni o'chirish</div>
+             <div class="check-info">Ikki+ bo'shliq → bitta.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-clean-json" checked>
+        <div><div class="check-label">9️⃣ &nbsp;JSON artifactlarni tozalash</div>
+             <div class="check-info">{'transcription': '...'} qoldiqlari tozalanadi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-ellipsis">
+        <div><div class="check-label">🔟 &nbsp;Uch nuqta → ellipsis</div>
+             <div class="check-info">'...' o'rniga '…' belgisi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-dash">
+        <div><div class="check-label">1️⃣1️⃣ &nbsp;Defisni tirega almashtirish</div>
+             <div class="check-info">' - ' → '—'.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-cyrillic" checked>
+        <div><div class="check-label">1️⃣2️⃣ &nbsp;Kirill harflar → filtr</div>
+             <div class="check-info">Kirill harfli segment o'chiriladi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-brackets" checked>
+        <div><div class="check-label">1️⃣3️⃣ &nbsp;Bracket artifactlarni tozalash</div>
+             <div class="check-info">[{json...}] qoldiqlari tozalanadi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-html" checked>
+        <div><div class="check-label">1️⃣4️⃣ &nbsp;HTML teglarni tozalash</div>
+             <div class="check-info">&lt;tag&gt; belgilar o'chiriladi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-only-digits" checked>
+        <div><div class="check-label">1️⃣5️⃣ &nbsp;Faqat raqam → filtr</div>
+             <div class="check-info">Faqat raqamli matn ('497347') o'chiriladi.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-broken-hyphen">
+        <div><div class="check-label">1️⃣6️⃣ &nbsp;Singan tirani to'g'rilash</div>
+             <div class="check-info">'so'z- so'z' → 'so'z-so'z'.</div></div>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="norm-multi-comma" checked>
+        <div><div class="check-label">1️⃣7️⃣ &nbsp;Ko'p vergullarni tozalash</div>
+             <div class="check-info">',,,,' → ','.</div></div>
+      </label>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="cols_title">Metadata Ustunlarini Tanlash</div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:4px 16px;">
+        <label class="check-item"><input type="checkbox" id="col-file-name" checked disabled><div class="check-label">file_name <span style="color:var(--text-3);font-size:.67rem">(har doim)</span></div></label>
+        <label class="check-item"><input type="checkbox" id="col-transcription" checked><div class="check-label">transcription</div></label>
+        <label class="check-item"><input type="checkbox" id="col-duration" checked><div class="check-label">duration</div></label>
+        <label class="check-item"><input type="checkbox" id="col-source" checked><div class="check-label">source</div></label>
+        <!-- Yashirin — pipeline uchun kerak, lekin ko'rsatilmaydi -->
+        <input type="checkbox" id="col-status"        style="display:none">
+        <input type="checkbox" id="col-reason"        style="display:none">
+        <input type="checkbox" id="col-source-url"    style="display:none">
+        <input type="checkbox" id="col-original-text" style="display:none">
+        <input type="checkbox" id="col-change-ratio"  style="display:none">
+        <input type="checkbox" id="col-snr-score"     style="display:none">
+        <input type="checkbox" id="col-silence-ratio" style="display:none">
+        <input type="checkbox" id="col-pipeline"      style="display:none">
+      </div>
+    </div>
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="custom_title">Custom Xato Tuzatish</div>
+    <div class="card">
+      <div class="field">
+        <label>Xato matn (topilishi kerak)</label>
+        <input type="text" id="custom-err-pattern" placeholder="Masalan: salom  dunyo">
+      </div>
+      <div class="field">
+        <label>To&#x02BC;g&#x02BC;ri variant &nbsp;<span style="font-weight:400;text-transform:none;font-family:var(--mono);color:var(--t3)">(bo&#x02BC;sh qoldirsangiz — o&#x02BC;chiriladi)</span></label>
+        <input type="text" id="custom-err-replace" placeholder="Masalan: salom, dunyo">
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;">
+        <button class="btn-secondary" onclick="customRuleAdd()">+ Qoida qo&#x02BC;shish</button>
+        <span id="custom-add-hint" style="font-family:var(--mono);font-size:.7rem;color:var(--t3);">Enter tugmasini bosing yoki tugmani bosing</span>
+      </div>
+      <div id="custom-rules-list"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn-primary" id="custom-apply-btn" onclick="customRulesApply()" disabled>
+        Qoidalarni qo&#x02BC;llash
+      </button>
+      <button class="btn-secondary" id="custom-clear-btn" onclick="customRulesClear()" style="display:none;">
+        Hammasini tozalash
+      </button>
+      <span id="custom-apply-status" style="font-family:var(--mono);font-size:.74rem;color:var(--t3);"></span>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 3: Natija Formati
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="sec-title" data-i18n="format_title">Fayl nomlari</div>
+    <div class="field">
+      <label>Metadata fayl nomi</label>
+      <input type="text" id="out-name" value="metadata">
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="write_title">Yozish rejimi</div>
+    <div class="radio-group">
+      <div class="radio-item">
+        <input type="radio" name="write-mode" id="wm-new" value="new" checked>
+        <label class="radio-label" for="wm-new">📄 Yangi fayl yaratish</label>
+      </div>
+      <div class="radio-item">
+        <input type="radio" name="write-mode" id="wm-append" value="append">
+        <label class="radio-label" for="wm-append">➕ Mavjudga qo'shish (append)</label>
+      </div>
+    </div>
+    <div style="font-size:.72rem;color:var(--text-3);margin-top:8px;font-family:var(--mono);">
+      Append rejimida: bir nechta URL dan olingan metadatalar bitta faylga yig'iladi
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title">Format</div>
+    <div style="display:flex;gap:20px;">
+      <label class="check-item"><input type="checkbox" id="fmt-jsonl" checked><div class="check-label">JSONL</div></label>
+      <label class="check-item"><input type="checkbox" id="fmt-csv" checked><div class="check-label">CSV</div></label>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 4: Ishga tushur & Progress
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="btn-row" style="margin-bottom:16px">
+      <button class="btn-primary" id="start-btn" onclick="startPipeline()">▶ Ishga tushur</button>
+      <div class="status-badge" id="status-badge"><div class="dot"></div><span id="status-text">Tayyor</span></div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress-wrap" style="display:none;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span id="progress-stage" style="font-family:var(--mono);font-size:.72rem;color:var(--text-3);">Tayyorlanmoqda...</span>
+        <span id="progress-pct" style="font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--blue-3);">0%</span>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border-radius:8px;height:10px;overflow:hidden;border:1px solid var(--glass-bd);">
+        <div id="progress-bar" style="
+          height:100%;width:0%;
+          background:linear-gradient(90deg,var(--blue-2),var(--blue-3));
+          border-radius:8px;
+          transition:width .4s ease;
+          box-shadow:0 0 8px var(--blue-glow);
+        "></div>
+      </div>
+      <div id="progress-count" style="font-family:var(--mono);font-size:.67rem;color:var(--text-3);margin-top:4px;text-align:right;"></div>
+    </div>
+
+    <div id="notify-box"></div>
+
+    <!-- Stats -->
+    <div class="sec-title">Statistika</div>
+    <div id="stats-area" style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px;">
+      <!-- YO'L 1 stats -->
+      <div id="stats-block-v1">
+        <div style="font-size:.67rem;color:var(--text-3);margin-bottom:6px" id="stats-label-v1">YO'L 1</div>
+        <div class="stats-grid" id="stats-v1">
+          <div class="stat-chip"><div class="stat-num" id="s1-total">0</div><div class="stat-lbl">Jami</div></div>
+          <div class="stat-chip approved"><div class="stat-num" id="s1-approved">0</div><div class="stat-lbl">Approved</div></div>
+          <div class="stat-chip"><div class="stat-num" id="s1-pending">0</div><div class="stat-lbl">Pending</div></div>
+          <div class="stat-chip rejected"><div class="stat-num" id="s1-rejected">0</div><div class="stat-lbl">Rejected</div></div>
+          <div class="stat-chip filtered"><div class="stat-num" id="s1-filtered">0</div><div class="stat-lbl">Filtered</div></div>
+        </div>
+      </div>
+      <!-- YO'L 2 stats — V3 da yashirin -->
+      <div id="stats-block-v2">
+        <div style="font-size:.67rem;color:var(--text-3);margin-bottom:6px">YO'L 2</div>
+        <div class="stats-grid" id="stats-v2">
+          <div class="stat-chip"><div class="stat-num" id="s2-total">0</div><div class="stat-lbl">Jami</div></div>
+          <div class="stat-chip approved"><div class="stat-num" id="s2-approved">0</div><div class="stat-lbl">Approved</div></div>
+          <div class="stat-chip"><div class="stat-num" id="s2-pending">0</div><div class="stat-lbl">Pending</div></div>
+          <div class="stat-chip rejected"><div class="stat-num" id="s2-rejected">0</div><div class="stat-lbl">Rejected</div></div>
+          <div class="stat-chip filtered"><div class="stat-num" id="s2-filtered">0</div><div class="stat-lbl">Filtered</div></div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title">Log</div>
+    <div id="log-box"></div>
+
+    <hr class="sec-divider">
+    <div class="sec-title">Tayyor fayllar — Metadata</div>
+    <div class="file-list" id="file-list">
+      <div style="color:var(--text-3);font-family:var(--mono);font-size:.76rem;">Hali fayl yo'q</div>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title">Audio fayllar — ZIP</div>
+    <div class="btn-row" style="margin-bottom:10px">
+      <button class="btn-secondary" onclick="makeZip()">🗜️ Audio fayllarni ZIP qilish</button>
+      <div id="zip-status" style="font-family:var(--mono);font-size:.78rem;color:var(--text-3)"></div>
+    </div>
+    <div class="file-list" id="zip-list">
+      <div style="color:var(--text-3);font-family:var(--mono);font-size:.76rem;">Hali ZIP yo'q</div>
+    </div>
+
+    <hr class="sec-divider">
+    <div class="sec-title" data-i18n="results_title">Natijalarni Ko'rish</div>
+    <div class="review-nav">
+      <button class="btn-secondary" onclick="doReview(-1)">◀ Oldingi</button>
+      <div class="review-idx" id="rev-idx">0 / 0</div>
+      <button class="btn-secondary" onclick="doReview(1)">Keyingi ▶</button>
+    </div>
+    <div class="review-grid">
+      <div>
+        <audio id="rev-audio" controls style="width:100%;margin-bottom:8px;display:none"></audio>
+        <div style="color:var(--text-3);font-family:var(--mono);font-size:.74rem;" id="rev-audio-name"></div>
+      </div>
+      <div>
+        <label>Transkript</label>
+        <textarea class="rev-text" id="rev-text" readonly rows="4" placeholder="Natijalar yo'q..."></textarea>
+        <div class="rev-meta" id="rev-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 5: HuggingFace Push
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="sec-title">HuggingFace Sozlamalari</div>
+    <div class="card">
+      <div class="field">
+        <label>🔑 HF Token</label>
+        <input type="password" id="hf-token" placeholder="hf_xxxxxxxxxxxxxxxxxxxx">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Org nomi</label>
+          <input type="text" id="hf-org" placeholder="aisha-org">
+        </div>
+        <div class="field">
+          <label>Repo nomi</label>
+          <input type="text" id="hf-repo" placeholder="my_dataset">
+        </div>
+      </div>
+      <label class="check-item">
+        <input type="checkbox" id="hf-private" checked>
+        <div class="check-label">🔒 Private repo</div>
+      </label>
+    </div>
+
+    <hr class="sec-divider">
+
+    <!-- Pipeline natijasi avtomatik to'ldiriladi -->
+    <div class="card" id="hf-auto-info" style="display:none;border-color:rgba(34,211,165,.3)">
+      <div style="font-size:.72rem;color:var(--success);font-weight:700;margin-bottom:8px;">
+        ✅ Pipeline natijasi avtomatik yuklandi
+      </div>
+      <div class="field">
+        <label>📄 JSONL fayl</label>
+        <input type="text" id="hf-jsonl-path" readonly
+               style="color:var(--blue-4);cursor:default">
+      </div>
+      <div class="field">
+        <label>📊 CSV fayl</label>
+        <input type="text" id="hf-csv-path" readonly
+               style="color:var(--blue-4);cursor:default">
+      </div>
+      <div class="field">
+        <label>🎵 Audio papka</label>
+        <input type="text" id="hf-audio-path" readonly
+               style="color:var(--blue-4);cursor:default">
+      </div>
+    </div>
+
+    <!-- Agar pipeline hali bo'lmasa -->
+    <div id="hf-no-pipeline" class="card"
+         style="border-color:rgba(245,166,35,.3);color:var(--warning);font-family:var(--mono);font-size:.78rem;">
+      ⚠️ Avval "4 · Ishga tushur" tabida pipeline ishga tushiring.
+      Pipeline tugagach bu yerga avtomatik to'ldiriladi.
+    </div>
+
+    <hr class="sec-divider">
+
+    <!-- Format tanlash -->
+    <div class="sec-title">Push formati</div>
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button class="btn-secondary" id="hf-tab-jsonl-btn"
+              onclick="switchHFTab('jsonl')"
+              style="border-color:var(--blue-3);color:#fff">📄 JSONL bilan push</button>
+      <button class="btn-secondary" id="hf-tab-csv-btn"
+              onclick="switchHFTab('csv')">📊 CSV bilan push</button>
+    </div>
+
+    <div id="hf-jsonl-panel">
+      <button class="btn-primary" onclick="doPush('jsonl')" style="width:100%;padding:12px">
+        🚀 HuggingFace ga push qilish (JSONL)
+      </button>
+      <div class="hf-status" id="hf-jsonl-status">Tayyor</div>
+    </div>
+
+    <div id="hf-csv-panel" style="display:none">
+      <button class="btn-primary" onclick="doPush('csv')" style="width:100%;padding:12px">
+        🚀 HuggingFace ga push qilish (CSV)
+      </button>
+      <div class="hf-status" id="hf-csv-status">Tayyor</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 6: Augmentation
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="sec-title">Dataset Augmentation</div>
+    <div class="card">
+      <div class="field">
+        <label>CPU yadro soni (num_proc)</label>
+        <input type="number" id="aug-num-proc" value="16">
+      </div>
+      <button class="btn-primary" onclick="startAugmentation()" style="width:100%;padding:12px;margin-bottom:12px;">
+        ⚙️ Augmentationni boshlash
+      </button>
+      <div class="status-badge" id="aug-status-badge"><div class="dot"></div><span id="aug-status-text">Tayyor</span></div>
+      
+      <div style="margin-top:16px;">
+        <label>Log</label>
+        <div id="aug-log-box" style="background:#131220;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px;font-family:var(--mono);font-size:.74rem;color:#8B9FFF;line-height:1.7;height:190px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;"></div>
+      </div>
+    </div>
+    
+    <hr class="sec-divider">
+    <div class="sec-title">Augmented Natijani Ko'rish</div>
+    <div class="review-nav">
+      <button class="btn-secondary" onclick="doAugReview(-1)">◀ Oldingi</button>
+      <div class="review-idx" id="aug-rev-idx">0 / 0</div>
+      <button class="btn-secondary" onclick="doAugReview(1)">Keyingi ▶</button>
+    </div>
+    <div class="review-grid">
+      <div>
+        <audio id="aug-rev-audio" controls style="width:100%;margin-bottom:8px;display:none"></audio>
+      </div>
+      <div>
+        <label>Matn</label>
+        <textarea class="rev-text" id="aug-rev-text" readonly rows="4" placeholder="Natijalar yo'q..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 7: Mapping
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="sec-title">HuggingFace Mapping</div>
+    <div class="card">
+      <div class="field">
+        <label>Model nomi</label>
+        <input type="text" id="map-model-name" value="openai/whisper-large-v3">
+      </div>
+      <div class="field">
+        <label>Chiqish papkasi (Output Dir)</label>
+        <input type="text" id="map-output-dir" value="full_mapping_dataset_v2">
+      </div>
+      <div class="field">
+        <label>🔑 HuggingFace Token</label>
+        <div class="pass-wrap">
+          <input type="password" id="map-hf-token" placeholder="hf_xxxx...">
+          <button class="eye-btn" onclick="toggleEye('map-hf-token',this)" tabindex="-1">👁</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>HuggingFace Dataset nomlari (vergul bilan)</label>
+        <input type="text" id="map-ds-names" placeholder="masalan: aisha-org/dataset1, aisha-org/dataset2" value="">
+      </div>
+      <div class="field">
+        <label>CPU yadro soni (num_proc)</label>
+        <input type="number" id="map-num-proc" value="20">
+      </div>
+      <button class="btn-primary" onclick="startMapping()" style="width:100%;padding:12px;margin-bottom:12px;">
+        ⚙️ Mappingni boshlash
+      </button>
+      <div class="status-badge" id="map-status-badge"><div class="dot"></div><span id="map-status-text">Tayyor</span></div>
+      
+      <div style="margin-top:16px;">
+        <label>Log</label>
+        <div id="map-log-box" style="background:#131220;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px;font-family:var(--mono);font-size:.74rem;color:#8B9FFF;line-height:1.7;height:190px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       TAB 8: Training
+  ══════════════════════════════════════════ -->
+  <div class="tab-content">
+    <div class="sec-title">Model Training</div>
+    <div class="card">
+      <div class="field">
+        <label>🔑 W&B API Key</label>
+        <div class="pass-wrap">
+          <input type="password" id="train-wandb-key" placeholder="wandb_xxxx...">
+          <button class="eye-btn" onclick="toggleEye('train-wandb-key',this)" tabindex="-1">👁</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Model</label>
+          <input type="text" id="train-model" value="openai/whisper-large-v3">
+        </div>
+        <div class="field">
+          <label>Mapped Datasetlar (vergul bilan, papka nomlari)</label>
+          <input type="text" id="train-ds-dirs" value="full_mapping_dataset,full_mapping_dataset_v2">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>O'chiriladigan ustunlar</label>
+          <input type="text" id="train-cols-rm" value="duration">
+        </div>
+        <div class="field">
+          <label>CPU (num_proc filter uchun)</label>
+          <input type="number" id="train-num-proc" value="4">
+        </div>
+        <div class="field">
+          <label>Train/Test split (masalan 0.01)</label>
+          <input type="text" id="train-split" value="0.01">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Output Dir</label>
+          <input type="text" id="train-output" value="./whisper-large-dv_v2">
+        </div>
+        <div class="field">
+          <label>Batch Size</label>
+          <input type="number" id="train-batch" value="16">
+        </div>
+        <div class="field">
+          <label>Grad Accumulation</label>
+          <input type="number" id="train-grad-acc" value="1">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Learning Rate</label>
+          <input type="text" id="train-lr" value="1e-6">
+        </div>
+        <div class="field">
+          <label>Epochs</label>
+          <input type="number" id="train-epochs" value="7">
+        </div>
+        <div class="field">
+          <label>DDP Timeout</label>
+          <input type="number" id="train-ddp-timeout" value="7200">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Dataloader Workers</label>
+          <input type="number" id="train-workers" value="2">
+        </div>
+        <label class="check-item" style="margin-top:20px;flex:1;">
+          <input type="checkbox" id="train-pin-mem" checked>
+          <div class="check-label">Pin Memory</div>
+        </label>
+        <label class="check-item" style="margin-top:20px;flex:1;">
+          <input type="checkbox" id="train-ddp-unused">
+          <div class="check-label">DDP Find Unused</div>
+        </label>
+        <label class="check-item" style="margin-top:20px;flex:1;">
+          <input type="checkbox" id="train-resume" checked>
+          <div class="check-label">Resume from Checkpoint</div>
+        </label>
+      </div>
+
+      <button class="btn-primary" onclick="startTraining()" style="width:100%;padding:12px;margin-top:12px;margin-bottom:12px;">
+        🚀 Trainingni boshlash
+      </button>
+      <div class="status-badge" id="train-status-badge"><div class="dot"></div><span id="train-status-text">Tayyor</span></div>
+      
+      <div style="margin-top:16px;">
+        <label>Log</label>
+        <div id="train-log-box" style="background:#131220;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px;font-family:var(--mono);font-size:.74rem;color:#8B9FFF;line-height:1.7;height:300px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /tabs-wrap -->
+</div><!-- /app -->
+
+<script>
+// ─────────────────────────────────────────────
+// EYE TOGGLE — API KEY KO'RISH/YASHIRISH
+// ─────────────────────────────────────────────
+function toggleEye(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = '🙈';
+    btn.classList.add('open');
+  } else {
+    inp.type = 'password';
+    btn.textContent = '👁';
+    btn.classList.remove('open');
+  }
+}
+
+// ─────────────────────────────────────────────
+// LOCAL FOLDER SELECT
+// ─────────────────────────────────────────────
+function onLocalFolderSelect(inp) {
+  if (!inp.files || inp.files.length === 0) return;
+  const firstFile  = inp.files[0];
+  const fullPath   = firstFile.webkitRelativePath || firstFile.name;
+  const folderName = fullPath.includes('/') ? fullPath.split('/')[0] : fullPath;
+  const audioExts  = ['.wav','.mp3','.ogg','.flac','.m4a'];
+  const audioFiles = Array.from(inp.files).filter(f =>
+    audioExts.some(ext => f.name.toLowerCase().endsWith(ext))
+  );
+  document.getElementById('local-drop-label').textContent = `📁 ${folderName}`;
+  document.getElementById('local-drop-sub').textContent   =
+    `${audioFiles.length} ta audio fayl topildi`;
+  document.getElementById('local-drop').style.borderColor = 'var(--blue-3)';
+  document.getElementById('local-dir').value = folderName;
+  window._localAudioFiles = audioFiles;
+}
+
+// ─────────────────────────────────────────────
+// TAB SWITCHING
+// ─────────────────────────────────────────────
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  document.querySelectorAll('.app .tab-content').forEach((c,i) => c.classList.toggle('active', i===idx));
+}
+
+// ─────────────────────────────────────────────
+// PIPELINE RADIO → show/hide API key rows
+// ─────────────────────────────────────────────
+document.querySelectorAll('input[name="pipeline"]').forEach(r => r.addEventListener('change', function() {
+  const v = this.value;
+  document.getElementById('row-gemini-key').style.display = v.includes("Yo'l 2") ? '' : 'none';
+  document.getElementById('row-aisha-key').style.display  = v.includes("Yo'l 1") ? '' : 'none';
+  // Source radio: V3 → only JSON
+  if (v.includes("Yo'l 3")) {
+    document.getElementById('s2').checked = true;
+    updateSourceUI('JSON URL fayl');
+    document.querySelectorAll('#source-radio .radio-item').forEach(ri => {
+      const inp = ri.querySelector('input');
+      ri.style.opacity = inp.value === 'JSON URL fayl' ? '1' : '0.3';
+      inp.disabled = inp.value !== 'JSON URL fayl';
+    });
+  } else {
+    document.querySelectorAll('#source-radio .radio-item').forEach(ri => {
+      ri.style.opacity = '1';
+      ri.querySelector('input').disabled = false;
+    });
+  }
+  // Output name visibility
+  document.getElementById('out-v1-wrap').style.display = v.includes("Yo'l 1") ? '' : 'none';
+  document.getElementById('out-v2-wrap').style.display = v.includes("Yo'l 2") ? '' : 'none';
+  document.getElementById('out-v3-wrap').style.display = v.includes("Yo'l 3") ? '' : 'none';
+
+  // Statistika label va V2 blok ko'rinishi
+  const isV3 = v.includes("Yo'l 3");
+  document.getElementById('stats-label-v1').textContent =
+    v.includes("Yo'l 1") ? "YOʼL 1" : v.includes("Yo'l 2") ? "YOʼL 2" : "YOʼL 3";
+  document.getElementById('stats-block-v2').style.display = isV3 ? 'none' : '';
+}));
+
+// ─────────────────────────────────────────────
+// SOURCE RADIO → show/hide source inputs
+// ─────────────────────────────────────────────
+function updateSourceUI(val) {
+  document.getElementById('src-yt').style.display    = val==='YouTube URL'        ? 'flex' : 'none';
+  document.getElementById('src-json').style.display  = val==='JSON URL fayl'      ? '' : 'none';
+  document.getElementById('src-hf').style.display    = val==='HuggingFace Dataset'? '' : 'none';
+  document.getElementById('src-local').style.display = val==='Local papka'        ? '' : 'none';
+}
+document.querySelectorAll('input[name="source"]').forEach(r => r.addEventListener('change', function() {
+  updateSourceUI(this.value);
+}));
+
+// File input label
+document.getElementById('json-file').addEventListener('change', function() {
+  document.getElementById('json-fname').textContent = this.files[0]?.name || 'Fayl tanlanmagan';
+});
+
+// ─────────────────────────────────────────────
+// HF PANEL SWITCHING
+// ─────────────────────────────────────────────
+function switchHFTab(mode) {
+  document.getElementById('hf-jsonl-panel').style.display = mode==='jsonl' ? '' : 'none';
+  document.getElementById('hf-csv-panel').style.display   = mode==='csv'   ? '' : 'none';
+  document.getElementById('hf-tab-jsonl-btn').style.borderColor = mode==='jsonl' ? 'var(--blue-3)':'var(--glass-bd2)';
+  document.getElementById('hf-tab-jsonl-btn').style.color       = mode==='jsonl' ? '#fff':'var(--blue-4)';
+  document.getElementById('hf-tab-csv-btn').style.borderColor   = mode==='csv'   ? 'var(--blue-3)':'var(--glass-bd2)';
+  document.getElementById('hf-tab-csv-btn').style.color         = mode==='csv'   ? '#fff':'var(--blue-4)';
+}
+
+let _hfJsonlPath = '', _hfCsvPath = '';
+// HF tab switching
+
+// ─────────────────────────────────────────────
+// BUILD FORM DATA
+// ─────────────────────────────────────────────
+function buildParams() {
+  const pipeline = document.querySelector('input[name="pipeline"]:checked').value;
+  const source   = document.querySelector('input[name="source"]:checked').value;
+  const writeMode = document.querySelector('input[name="write-mode"]:checked').value;
+
+  const cols = [];
+  const colMap = {
+    'col-file-name':'file_name','col-transcription':'transcription',
+    'col-duration':'duration','col-source':'source','col-status':'status',
+    'col-reason':'reason','col-source-url':'source_url',
+    'col-original-text':'original_text','col-change-ratio':'change_ratio',
+    'col-snr-score':'snr_score','col-silence-ratio':'silence_ratio','col-pipeline':'pipeline'
+  };
+  for (const [id, col] of Object.entries(colMap)) {
+    if (document.getElementById(id).checked) cols.push(col);
+  }
+
+  const fd = new FormData();
+  fd.append('pipeline_choice', pipeline);
+  fd.append('source_type', source);
+  fd.append('gemini_api_key', document.getElementById('gemini-api-key').value);
+  fd.append('aisha_api_key',  document.getElementById('aisha-api-key').value);
+  fd.append('yt_url',         document.getElementById('yt-url').value);
+  fd.append('hf_name',          document.getElementById('hf-name').value);
+  fd.append('hf_config',        (document.getElementById('hf-config')?.value || ''));
+  fd.append('hf_split',         document.getElementById('hf-split').value);
+  fd.append('hf_dataset_token', (document.getElementById('hf-dataset-token')?.value || ''));
+  fd.append('local_dir',      document.getElementById('local-dir').value);
+  fd.append('dur_min',        document.getElementById('dur-min').value);
+  fd.append('dur_max',        document.getElementById('dur-max').value);
+  fd.append('noise_reduce',   document.getElementById('noise-reduce').checked);
+  fd.append('noise_strength',  document.getElementById('noise-strength').value);
+  fd.append('filter_music',    (document.getElementById('filter-music')?.checked ?? true));
+  fd.append('filter_multi',    (document.getElementById('filter-multi')?.checked ?? true));
+  fd.append('filter_noisy',    (document.getElementById('filter-noisy')?.checked ?? true));
+  fd.append('filter_silence',  (document.getElementById('filter-silence')?.checked ?? true));
+  fd.append('filter_capitalize',       (document.getElementById('filter-capitalize')?.checked ?? true));
+  fd.append('filter_num_words',        (document.getElementById('filter-num-words')?.checked ?? true));
+  fd.append('filter_latin_only',       (document.getElementById('filter-latin-only')?.checked ?? true));
+  fd.append('filter_no_translate',     (document.getElementById('filter-no-translate')?.checked ?? true));
+  fd.append('filter_no_noise_tags',    (document.getElementById('filter-no-noise-tags')?.checked ?? true));
+  fd.append('filter_no_repeat_prompt', (document.getElementById('filter-no-repeat-prompt')?.checked ?? true));
+  // Metadata normalizatsiya filtrlari
+  fd.append('norm_capitalize',    (document.getElementById('norm-capitalize')?.checked ?? true));
+  fd.append('norm_num_words',     (document.getElementById('norm-num-words')?.checked ?? true));
+  fd.append('norm_apostrophe',    (document.getElementById('norm-apostrophe')?.checked ?? true));
+  fd.append('norm_duplicate',     (document.getElementById('norm-duplicate')?.checked ?? true));
+  fd.append('norm_punct',         (document.getElementById('norm-punct')?.checked ?? true));
+  fd.append('norm_quotes',        (document.getElementById('norm-quotes')?.checked ?? true));
+  fd.append('norm_sentence_case', (document.getElementById('norm-sentence-case')?.checked ?? true));
+  fd.append('norm_double_space',  (document.getElementById('norm-double-space')?.checked ?? true));
+  fd.append('norm_clean_json',    (document.getElementById('norm-clean-json')?.checked ?? true));
+  fd.append('norm_ellipsis',      (document.getElementById('norm-ellipsis')?.checked ?? true));
+  fd.append('norm_dash',          (document.getElementById('norm-dash')?.checked ?? true));
+  fd.append('norm_cyrillic',      (document.getElementById('norm-cyrillic')?.checked ?? true));
+  fd.append('norm_brackets',      (document.getElementById('norm-brackets')?.checked ?? true));
+  fd.append('norm_html',          (document.getElementById('norm-html')?.checked ?? true));
+  fd.append('norm_only_digits',   (document.getElementById('norm-only-digits')?.checked ?? true));
+  fd.append('norm_broken_hyphen', (document.getElementById('norm-broken-hyphen')?.checked ?? true));
+  fd.append('norm_multi_comma',   (document.getElementById('norm-multi-comma')?.checked ?? true));
+  const _outName = document.getElementById('out-name').value || 'metadata';
+  fd.append('out_name_v1', _outName);
+  fd.append('out_name_v2', _outName);
+  fd.append('out_name_v3', _outName);
+  fd.append('write_mode',  writeMode);
+  fd.append('fmt_jsonl',   document.getElementById('fmt-jsonl').checked);
+  fd.append('fmt_csv',     document.getElementById('fmt-csv').checked);
+  fd.append('selected_cols', JSON.stringify(cols));
+
+  // JSON file
+  const jsonFileInp = document.getElementById('json-file');
+  if (jsonFileInp.files[0]) fd.append('json_file', jsonFileInp.files[0]);
+
+  return fd;
+}
+
+// ─────────────────────────────────────────────
+// START PIPELINE
+// ─────────────────────────────────────────────
+async function startPipeline() {
+  const btn = document.getElementById('start-btn');
+  btn.disabled = true;
+  setStatus('running', 'Ishga tushmoqda...');
+  // Clear old data
+  document.getElementById('notify-box').style.display = 'none';
+  document.getElementById('log-box').textContent = '';
+  // Progress bar reset
+  document.getElementById('progress-wrap').style.display = '';
+  document.getElementById('progress-bar').style.width = '0%';
+  document.getElementById('progress-pct').textContent = '0%';
+  document.getElementById('progress-stage').textContent = 'Tayyorlanmoqda...';
+
+  try {
+    const fd = buildParams();
+    const r = await fetch('/api/start', {method:'POST', body: fd});
+    const d = await r.json();
+    if (d.error) { alert(d.error); btn.disabled = false; setStatus('','Tayyor'); return; }
+    setStatus('running', 'Ishlayapti...');
+    startPolling();
+  } catch(e) {
+    alert('Xato: ' + e);
+    btn.disabled = false;
+    setStatus('', 'Xato');
+  }
+}
+
+// ─────────────────────────────────────────────
+// POLLING
+// ─────────────────────────────────────────────
+let _pollTimer = null;
+function startPolling() {
+  if (_pollTimer) clearInterval(_pollTimer);
+  _pollTimer = setInterval(pollProgress, 2000);
+}
+
+async function pollProgress() {
+  try {
+    const r = await fetch('/api/progress');
+    const d = await r.json();
+
+    // Log
+    document.getElementById('log-box').textContent = d.log || '';
+    document.getElementById('log-box').scrollTop = 999999;
+
+    // Progress bar
+    const pct   = d.progress_pct || 0;
+    const stage = d.progress_stage || '';
+    const cur   = d.progress_cur  || 0;
+    const total = d.progress_total || 0;
+    const pw = document.getElementById('progress-wrap');
+    if (d.running || (d.done && pct > 0)) {
+      pw.style.display = '';
+      document.getElementById('progress-bar').style.width   = pct + '%';
+      document.getElementById('progress-pct').textContent   = pct + '%';
+      document.getElementById('progress-stage').textContent = stage;
+      document.getElementById('progress-count').textContent =
+        total > 1 ? `${cur} / ${total} ta segment` : '';
+    }
+
+    // Stats
+    const sv1 = d.stats_v1 || {};
+    const sv2 = d.stats_v2 || {};
+    ['total','approved','pending','rejected','filtered'].forEach(k => {
+      document.getElementById(`s1-${k}`).textContent = sv1[k]||0;
+      document.getElementById(`s2-${k}`).textContent = sv2[k]||0;
+    });
+
+    // Notify
+    if (d.notify) {
+      const nb = document.getElementById('notify-box');
+      nb.textContent = d.notify;
+      nb.style.display = '';
+    }
+
+    // Files — metadata
+    renderFileList(d.files || []);
+
+    // Done
+    if (d.done && !d.running) {
+      clearInterval(_pollTimer);
+      document.getElementById('start-btn').disabled = false;
+      setStatus('done', '✅ Tugadi!');
+      // 100% ko'rsatish
+      document.getElementById('progress-bar').style.width  = '100%';
+      document.getElementById('progress-pct').textContent  = '100%';
+      document.getElementById('progress-stage').textContent = '✅ Tugadi!';
+      if (d.review_total > 0) doReview(0);
+      // last_audio_dir saqlash — ZIP uchun
+      if (d.last_audio_dir) _state_last_audio_dir = d.last_audio_dir;
+
+      // HF Push tabini avtomatik to'ldirish
+      if (d.last_jsonl || d.last_csv) {
+        _state_last_jsonl_for_aug = d.last_jsonl;
+        document.getElementById('hf-no-pipeline').style.display = 'none';
+        document.getElementById('hf-auto-info').style.display   = '';
+        if (d.last_jsonl)    document.getElementById('hf-jsonl-path').value = d.last_jsonl;
+        if (d.last_csv)      document.getElementById('hf-csv-path').value   = d.last_csv;
+        if (d.last_audio_dir)document.getElementById('hf-audio-path').value = d.last_audio_dir;
+      }
+    }
+  } catch(e) {
+    console.error('Poll error:', e);
+  }
+}
+
+// ─────────────────────────────────────────────
+// STATUS BADGE
+// ─────────────────────────────────────────────
+function setStatus(cls, text) {
+  const badge = document.getElementById('status-badge');
+  badge.className = 'status-badge' + (cls ? ' '+cls : '');
+  document.getElementById('status-text').textContent = text;
+}
+
+// ─────────────────────────────────────────────
+// REVIEW
+// ─────────────────────────────────────────────
+async function doReview(dir) {
+  try {
+    const r = await fetch(`/api/review?dir=${dir}`);
+    if (!r.ok) { console.log('Review: no results'); return; }
+    const d = await r.json();
+    document.getElementById('rev-idx').textContent = `${d.idx} / ${d.total}`;
+    document.getElementById('rev-text').value = d.transcription || '';
+    document.getElementById('rev-audio-name').textContent = d.file_name || '';
+
+    const audioEl = document.getElementById('rev-audio');
+    if (d.audio_url) {
+      audioEl.src = d.audio_url;
+      audioEl.style.display = '';
+      audioEl.load();
+    } else {
+      audioEl.style.display = 'none';
+    }
+
+    const metaLines = Object.entries(d.meta||{}).map(([k,v]) => `${k}: ${v}`);
+    document.getElementById('rev-meta').textContent = metaLines.join('\n');
+  } catch(e) {
+    console.error('Review error:', e);
+  }
+}
+
+// ─────────────────────────────────────────────
+// ZIP & DELETE
+// ─────────────────────────────────────────────
+let _state_last_audio_dir = '';
+
+async function makeZip() {
+  document.getElementById('zip-status').textContent = '⏳ ZIP yaratilmoqda...';
+  try {
+    const r = await fetch('/api/zip', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({audio_dir: _state_last_audio_dir})
+    });
+    const d = await r.json();
+    if (d.error) { document.getElementById('zip-status').textContent = '❌ ' + d.error; return; }
+    document.getElementById('zip-status').textContent = `✅ ${d.count} ta fayl, ${d.size_mb} MB`;
+    loadZipList();
+  } catch(e) {
+    document.getElementById('zip-status').textContent = '❌ Xato: ' + e;
+  }
+}
+
+async function loadZipList() {
+  try {
+    const r = await fetch('/api/audio-zips');
+    const zips = await r.json();
+    const zl = document.getElementById('zip-list');
+    if (!zips || zips.length === 0) {
+      zl.innerHTML = '<div style="color:var(--text-3);font-family:var(--mono);font-size:.76rem;">Hali ZIP yo\'q</div>';
+      return;
+    }
+    zl.innerHTML = '';
+    zips.forEach(z => {
+      const safeP = z.path.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      zl.innerHTML += `
+        <div class="file-item">
+          <div><div class="file-item-name">🗜️ ${z.name}</div><div class="file-item-size">${z.size}</div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <a class="file-item-dl" href="/api/download?file=${encodeURIComponent(z.path)}" download="${z.name}">⬇ Yuklab olish</a>
+            <button class="file-item-del" onclick="deleteFile('${safeP}')" title="O'chirish">🗑</button>
+          </div>
+        </div>`;
+    });
+  } catch(e) {}
+}
+
+async function deleteFile(path) {
+  if (!confirm('O\'chirishni tasdiqlaysizmi?\n' + path)) return;
+  try {
+    const r = await fetch('/api/delete', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({path})
+    });
+    const d = await r.json();
+    if (d.error) { alert('Xato: ' + d.error); return; }
+    // Listlarni yangilash
+    loadZipList();
+    refreshFileLists();
+  } catch(e) { alert('Xato: ' + e); }
+}
+
+async function refreshFileLists() {
+  try {
+    const r = await fetch('/api/progress');
+    const d = await r.json();
+    renderFileList(d.files || []);
+  } catch(e) {}
+}
+
+function renderFileList(files) {
+  const fl = document.getElementById('file-list');
+  if (!files || files.length === 0) {
+    fl.innerHTML = '<div style="color:var(--text-3);font-family:var(--mono);font-size:.76rem;">Hali fayl yo\'q</div>';
+    return;
+  }
+  fl.innerHTML = '';
+  files.forEach(f => {
+    const safeP = f.path.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    fl.innerHTML += `
+      <div class="file-item">
+        <div><div class="file-item-name">${f.name}</div><div class="file-item-size">${f.size}</div></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <a class="file-item-dl" href="/api/download?file=${encodeURIComponent(f.path)}" download="${f.name}">⬇ Yuklab olish</a>
+          <button class="file-item-del" onclick="deleteFile('${safeP}')" title="O'chirish">🗑</button>
+        </div>
+      </div>`;
+  });
+}
+
+// Sahifa yuklanganda ZIP listni ko'rsatish
+loadZipList();
+
+// ─────────────────────────────────────────────
+// HF PUSH
+// ─────────────────────────────────────────────
+async function doPush(mode) {
+  const statusEl = document.getElementById(`hf-${mode}-status`);
+  statusEl.textContent = '⏳ Push qilinmoqda...';
+
+  // Fayl yo'llari avtomatik to'ldirilgan inputlardan olinadi
+  const filePath = mode === 'jsonl'
+    ? document.getElementById('hf-jsonl-path').value
+    : document.getElementById('hf-csv-path').value;
+
+  const audioDir = document.getElementById('hf-audio-path').value;
+
+  if (!filePath) {
+    statusEl.textContent = '❌ Avval pipeline ishga tushiring!';
+    return;
+  }
+  if (!document.getElementById('hf-token').value) {
+    statusEl.textContent = '❌ HF Token kiritilmagan!';
+    return;
+  }
+  if (!document.getElementById('hf-org').value) {
+    statusEl.textContent = '❌ Org nomi kiritilmagan!';
+    return;
+  }
+  if (!document.getElementById('hf-repo').value) {
+    statusEl.textContent = '❌ Repo nomi kiritilmagan!';
+    return;
+  }
+
+  const payload = {
+    mode,
+    token:     document.getElementById('hf-token').value,
+    org:       document.getElementById('hf-org').value,
+    repo:      document.getElementById('hf-repo').value,
+    file_path: filePath,
+    audio_dir: audioDir,
+    private:   document.getElementById('hf-private').checked,
+  };
+
+  try {
+    const r = await fetch('/api/hf/push', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    statusEl.textContent = d.result || 'Tugadi';
+  } catch(e) {
+    statusEl.textContent = '❌ ' + e;
+  }
+}
+
+// ── CUSTOM XAT O TUZATISH ──────────────────────────────
+let customRules = [];
+
+function customRuleAdd() {
+  var pattern = document.getElementById('custom-err-pattern').value.trim();
+  var replace = document.getElementById('custom-err-replace').value.trim();
+  if (!pattern) {
+    document.getElementById('custom-err-pattern').focus();
+    return;
+  }
+  customRules.push({ pattern: pattern, replace: replace });
+  document.getElementById('custom-err-pattern').value = '';
+  document.getElementById('custom-err-replace').value = '';
+  document.getElementById('custom-err-pattern').focus();
+  customRulesRender();
+}
+
+// Enter tugmasi bilan ham qo'shish
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('custom-err-pattern').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') customRuleAdd();
+  });
+  document.getElementById('custom-err-replace').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') customRuleAdd();
+  });
+  customRulesRender();
+});
+
+function customRuleRemove(idx) {
+  customRules.splice(idx, 1);
+  customRulesRender();
+}
+
+function customRulesClear() {
+  customRules = [];
+  customRulesRender();
+  document.getElementById('custom-apply-status').textContent = '';
+}
+
+function customRulesRender() {
+  var list = document.getElementById('custom-rules-list');
+  var applyBtn = document.getElementById('custom-apply-btn');
+  var clearBtn = document.getElementById('custom-clear-btn');
+
+  applyBtn.disabled = customRules.length === 0;
+  clearBtn.style.display = customRules.length === 0 ? 'none' : '';
+
+  if (customRules.length === 0) {
+    list.innerHTML = '';
+    return;
+  }
+
+  var rows = customRules.map(function(r, i) {
+    var patternHtml = escHtml(r.pattern);
+    var replaceHtml = r.replace
+      ? '<span style="color:var(--ok)">' + escHtml(r.replace) + '</span>'
+      : '<span style="color:var(--err);font-style:italic">o\u02bcchiriladi</span>';
+    return '<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;'
+         + 'background:var(--s2);border:1px solid var(--bd);border-radius:8px;margin-bottom:6px;">'
+         + '<span style="font-family:var(--mono);font-size:.78rem;color:var(--t2);flex:1;">'
+         + patternHtml + '</span>'
+         + '<span style="color:var(--t3);font-size:.8rem;flex-shrink:0;">\u2192</span>'
+         + '<span style="font-family:var(--mono);font-size:.78rem;flex:1;">'
+         + replaceHtml + '</span>'
+         + '<button onclick="customRuleRemove(' + i + ')" '
+         + 'style="background:none;border:none;cursor:pointer;color:var(--t3);'
+         + 'font-size:1rem;padding:0 4px;line-height:1;flex-shrink:0;" '
+         + 'title="O\u02bcchirish">\u00d7</button>'
+         + '</div>';
+  }).join('');
+
+  list.innerHTML = rows;
+}
+
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function customRulesApply() {
+  if (customRules.length === 0) return;
+  var statusEl = document.getElementById('custom-apply-status');
+  var btn = document.getElementById('custom-apply-btn');
+  btn.disabled = true;
+  statusEl.style.color = 'var(--t3)';
+  statusEl.textContent = 'Qo\u02bcllanmoqda...';
+
+  try {
+    var res = await fetch('/api/custom-fix', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rules: customRules })
+    });
+    var data = await res.json();
+    if (data.ok) {
+      statusEl.style.color = 'var(--ok)';
+      statusEl.textContent = '\u2713 ' + data.fixed + ' ta yozuv tuzatildi';
+    } else {
+      statusEl.style.color = 'var(--err)';
+      statusEl.textContent = data.error || 'Xatolik yuz berdi';
+    }
+  } catch(err) {
+    statusEl.style.color = 'var(--err)';
+    statusEl.textContent = 'Server bilan bog\u02bclanib bo\u02bclmadi';
+  }
+  btn.disabled = false;
+}
+
+
+
+// ── DARK / LIGHT MODE ──────────────────────────────────────
+// ── TIL TARJIMALARI ────────────────────────────────────────
+var LANG = {
+  uz: {
+    flag: `<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="4.67" fill="#1EB53A"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#CE1126"/><rect y="4.27" width="20" height="0.8" fill="#CE1126"/><rect y="8.93" width="20" height="0.8" fill="#CE1126"/><circle cx="5.5" cy="5.5" r="1.8" fill="#1EB53A"/><circle cx="6.3" cy="5.5" r="1.8" fill="#1EB4D4"/><circle cx="7.5" cy="3.8" r=".4" fill="#FFFFFF"/><circle cx="8.5" cy="4.5" r=".4" fill="#FFFFFF"/><circle cx="8.9" cy="5.7" r=".4" fill="#FFFFFF"/><circle cx="8.5" cy="6.9" r=".4" fill="#FFFFFF"/><circle cx="7.5" cy="7.6" r=".4" fill="#FFFFFF"/></svg>`, name: "O'zbek",
+    tab1: "1 · Pipeline & Manba",
+    tab2: "2 · Filtrlar",
+    tab3: "3 · Natija Formati",
+    tab4: "4 · Ishga tushur",
+    tab5: "5 · HuggingFace Push",
+    theme_light: "Light mode",
+    theme_dark:  "Dark mode",
+    logout:      "Chiqish",
+    pipeline_title: "Pipeline tanlang",
+    source_title:   "Audio manba",
+    filter_title:   "Shovqin Kamaytirish",
+    chunk_title:    "Audio Chunk Uzunligi",
+    smart_title:    "Model Aqlli Filtrlari",
+    norm_title:     "Matnni Normallashtirish qoidalari",
+    meta_title:     "Aisha v2 model metadata filtri",
+    cols_title:     "Metadata Ustunlarini Tanlash",
+    custom_title:   "Custom Xato Tuzatish",
+    format_title:   "Fayl nomlari",
+    write_title:    "Yozish rejimi",
+    outfmt_title:   "Chiqish formati",
+    start_btn:      "Pipelineni Ishga Tushur",
+    stop_btn:       "To'xtatish",
+    results_title:  "Natijalarni Ko'rish",
+    hf_push_title:  "HuggingFace ga yuklash",
+    files_title:    "Tayyor fayllar"
+  },
+  ru: {
+    flag: `<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="4.67" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/></svg>`, name: "Русский",
+    tab1: "1 · Пайплайн & Источник",
+    tab2: "2 · Фильтры",
+    tab3: "3 · Формат результата",
+    tab4: "4 · Запустить",
+    tab5: "5 · HuggingFace Push",
+    theme_light: "Светлая тема",
+    theme_dark:  "Тёмная тема",
+    logout:      "Выйти",
+    pipeline_title: "Выберите пайплайн",
+    source_title:   "Источник аудио",
+    filter_title:   "Шумоподавление",
+    chunk_title:    "Длина аудио чанков",
+    smart_title:    "Умные фильтры модели",
+    norm_title:     "Правила нормализации текста",
+    meta_title:     "Фильтр метаданных Aisha v2",
+    cols_title:     "Выбор колонок метаданных",
+    custom_title:   "Пользовательское исправление ошибок",
+    format_title:   "Имя файла",
+    write_title:    "Режим записи",
+    outfmt_title:   "Формат вывода",
+    start_btn:      "Запустить пайплайн",
+    stop_btn:       "Остановить",
+    results_title:  "Просмотр результатов",
+    hf_push_title:  "Загрузка на HuggingFace",
+    files_title:    "Готовые файлы"
+  },
+  en: {
+    flag: `<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="14" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.6"/><path d="M10 0V14M0 7H20" stroke="#fff" stroke-width="4"/><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.4"/></svg>`, name: "English",
+    tab1: "1 · Pipeline & Source",
+    tab2: "2 · Filters",
+    tab3: "3 · Output Format",
+    tab4: "4 · Run",
+    tab5: "5 · HuggingFace Push",
+    theme_light: "Light mode",
+    theme_dark:  "Dark mode",
+    logout:      "Sign out",
+    pipeline_title: "Select pipeline",
+    source_title:   "Audio source",
+    filter_title:   "Noise Reduction",
+    chunk_title:    "Audio Chunk Length",
+    smart_title:    "Model Smart Filters",
+    norm_title:     "Text Normalization Rules",
+    meta_title:     "Aisha v2 Metadata Filter",
+    cols_title:     "Select Metadata Columns",
+    custom_title:   "Custom Error Correction",
+    format_title:   "File name",
+    write_title:    "Write mode",
+    outfmt_title:   "Output format",
+    start_btn:      "Run Pipeline",
+    stop_btn:       "Stop",
+    results_title:  "View Results",
+    hf_push_title:  "Upload to HuggingFace",
+    files_title:    "Ready files"
+  }
+};
+
+var currentLang = localStorage.getItem('lang') || 'uz';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+
+  var t = LANG[lang];
+  if (!t) return;
+
+  // Bayroq SVG map
+  var flagMap = {'uz': `<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="4.67" fill="#0099B5"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#1EB53A"/><rect y="4.27" width="20" height="0.8" fill="#CE1126"/><rect y="8.93" width="20" height="0.8" fill="#CE1126"/><circle cx="3.2" cy="2.33" r="1.5" fill="#FFFFFF"/><circle cx="3.9" cy="2.33" r="1.5" fill="#0099B5"/><circle cx="6.0" cy="1.0" r="0.38" fill="#FFFFFF"/><circle cx="6.8" cy="1.7" r="0.38" fill="#FFFFFF"/><circle cx="7.1" cy="2.6" r="0.38" fill="#FFFFFF"/><circle cx="6.8" cy="3.5" r="0.38" fill="#FFFFFF"/><circle cx="6.0" cy="4.1" r="0.38" fill="#FFFFFF"/><circle cx="5.1" cy="4.1" r="0.38" fill="#FFFFFF"/><circle cx="4.4" cy="3.5" r="0.38" fill="#FFFFFF"/><circle cx="4.1" cy="2.6" r="0.38" fill="#FFFFFF"/><circle cx="4.4" cy="1.7" r="0.38" fill="#FFFFFF"/><circle cx="5.1" cy="1.0" r="0.38" fill="#FFFFFF"/><circle cx="5.55" cy="0.3" r="0.38" fill="#FFFFFF"/><circle cx="6.55" cy="0.3" r="0.38" fill="#FFFFFF"/></svg>`, 'en': `<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="14" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.6"/><path d="M10 0V14M0 7H20" stroke="#fff" stroke-width="4"/><path d="M10 0V14M0 7H20" stroke="#C8102E" stroke-width="2.4"/></svg>`, 'ru': `<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px;display:block"><rect width="20" height="4.67" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/></svg>`};
+
+  // Trigger (pastdagi til tugmasi) yangilash
+  var flagEl = document.getElementById('lang-flag');
+  var nameEl = document.getElementById('lang-name');
+  if (flagEl) flagEl.innerHTML = flagMap[lang] || '';
+  if (nameEl) nameEl.textContent = t.name || lang;
+
+  // Dropdown option larni active qilish
+  ['uz','ru','en'].forEach(function(l) {
+    var b = document.getElementById('lang-' + l);
+    if (b) b.classList.toggle('active', l === lang);
+  });
+
+  // Dropdown yopish
+  var dd = document.getElementById('lang-dropdown');
+  if (dd) dd.classList.remove('open');
+
+  // Tab nomlari
+  var tabs = document.querySelectorAll('.tab-nav-scroll .tab-btn');
+  var keys = ['tab1','tab2','tab3','tab4','tab5'];
+  tabs.forEach(function(btn, i) {
+    if (keys[i] && t[keys[i]]) btn.textContent = t[keys[i]];
+  });
+
+  // Section titles
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+
+  // Logout label
+  var lLabel = document.getElementById('logout-label');
+  if (lLabel && t.logout) lLabel.textContent = t.logout;
+}
+// ── TIL DROPDOWN ───────────────────────────────────────────
+function toggleLangDropdown() {
+  var dd = document.getElementById('lang-dropdown');
+  var trigger = document.getElementById('lang-trigger');
+  if (!dd || !trigger) return;
+  if (dd.classList.contains('open')) {
+    dd.classList.remove('open');
+    return;
+  }
+  var rect = trigger.getBoundingClientRect();
+  dd.style.left = rect.left + 'px';
+  dd.style.top  = (rect.top - 8) + 'px';
+  dd.style.transform = 'translateY(-100%)';
+  dd.classList.add('open');
+}
+// Tashqariga bosqanda yopish
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.lang-wrap')) {
+    var dd = document.getElementById('lang-dropdown');
+    if (dd) dd.classList.remove('open');
+  }
+});
+
+// ─────────────────────────────────────────────
+// AUGMENTATION, MAPPING, TRAINING
+// ─────────────────────────────────────────────
+
+async function startAugmentation() {
+  try {
+    const res = await fetch('/api/augmentation/start', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        num_proc: document.getElementById('aug-num-proc').value,
+        last_jsonl: _state_last_jsonl_for_aug || document.getElementById('hf-jsonl-path')?.value,
+        last_audio_dir: _state_last_audio_dir || document.getElementById('hf-audio-path')?.value
+      })
+    });
+    const d = await res.json();
+    if (d.error) alert(d.error);
+    pollTaskStatus();
+  } catch(e) { alert("Xato: " + e); }
+}
+
+async function startMapping() {
+  try {
+    const res = await fetch('/api/mapping/start', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model_name: document.getElementById('map-model-name').value,
+        output_dir: document.getElementById('map-output-dir').value,
+        hf_token: document.getElementById('map-hf-token').value,
+        ds_names: document.getElementById('map-ds-names').value,
+        num_proc: document.getElementById('map-num-proc').value
+      })
+    });
+    const d = await res.json();
+    if (d.error) alert(d.error);
+    pollTaskStatus();
+  } catch(e) { alert("Xato: " + e); }
+}
+
+async function startTraining() {
+  try {
+    const res = await fetch('/api/training/start', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        wandb_api_key: document.getElementById('train-wandb-key').value,
+        model_name_or_path: document.getElementById('train-model').value,
+        ds_dirs: document.getElementById('train-ds-dirs').value,
+        columns_to_remove: document.getElementById('train-cols-rm').value,
+        num_proc: document.getElementById('train-num-proc').value,
+        train_test_split: document.getElementById('train-split').value,
+        output_dir: document.getElementById('train-output').value,
+        per_device_train_batch_size: document.getElementById('train-batch').value,
+        gradient_accumulation_steps: document.getElementById('train-grad-acc').value,
+        learning_rate: document.getElementById('train-lr').value,
+        num_train_epochs: document.getElementById('train-epochs').value,
+        ddp_timeout: document.getElementById('train-ddp-timeout').value,
+        dataloader_num_workers: document.getElementById('train-workers').value,
+        dataloader_pin_memory: document.getElementById('train-pin-mem').checked,
+        ddp_find_unused_parameters: document.getElementById('train-ddp-unused').checked,
+        resume_from_checkpoint: document.getElementById('train-resume').checked
+      })
+    });
+    const d = await res.json();
+    if (d.error) alert(d.error);
+    pollTaskStatus();
+  } catch(e) { alert("Xato: " + e); }
+}
+
+let _taskPollTimer = null;
+function pollTaskStatus() {
+  if (!_taskPollTimer) _taskPollTimer = setInterval(updateTaskStatus, 2000);
+}
+
+async function updateTaskStatus() {
+  try {
+    const r = await fetch('/api/task_status');
+    const d = await r.json();
+    
+    // Augmentation
+    const aug = d.augmentation;
+    const augBadge = document.getElementById('aug-status-badge');
+    const augText = document.getElementById('aug-status-text');
+    if (aug.running) {
+      augBadge.className = 'status-badge running';
+      augText.textContent = 'Ishlayapti...';
+    } else if (aug.done) {
+      augBadge.className = 'status-badge done';
+      augText.textContent = aug.error ? 'Xato' : 'Tugadi';
+    } else {
+      augBadge.className = 'status-badge';
+      augText.textContent = 'Tayyor';
+    }
+    document.getElementById('aug-log-box').textContent = aug.log + (aug.error ? "\nError: " + aug.error : "");
+    document.getElementById('aug-log-box').scrollTop = 999999;
+    
+    // Mapping
+    const map = d.mapping;
+    const mapBadge = document.getElementById('map-status-badge');
+    const mapText = document.getElementById('map-status-text');
+    if (map.running) {
+      mapBadge.className = 'status-badge running';
+      mapText.textContent = 'Ishlayapti...';
+    } else if (map.done) {
+      mapBadge.className = 'status-badge done';
+      mapText.textContent = map.error ? 'Xato' : 'Tugadi';
+    } else {
+      mapBadge.className = 'status-badge';
+      mapText.textContent = 'Tayyor';
+    }
+    document.getElementById('map-log-box').textContent = map.log + (map.error ? "\nError: " + map.error : "");
+    document.getElementById('map-log-box').scrollTop = 999999;
+    
+    // Training
+    const train = d.training;
+    const trainBadge = document.getElementById('train-status-badge');
+    const trainText = document.getElementById('train-status-text');
+    if (train.running) {
+      trainBadge.className = 'status-badge running';
+      trainText.textContent = 'Ishlayapti...';
+    } else if (train.done) {
+      trainBadge.className = 'status-badge done';
+      trainText.textContent = train.error ? 'Xato' : 'Tugadi';
+    } else {
+      trainBadge.className = 'status-badge';
+      trainText.textContent = 'Tayyor';
+    }
+    document.getElementById('train-log-box').textContent = train.log + (train.error ? "\nError: " + train.error : "");
+    document.getElementById('train-log-box').scrollTop = 999999;
+    
+    if (!aug.running && !map.running && !train.running) {
+      clearInterval(_taskPollTimer);
+      _taskPollTimer = null;
+    }
+  } catch(e) {}
+}
+
+let _augReviewIdx = 0;
+async function doAugReview(dir) {
+  _augReviewIdx += dir;
+  if (_augReviewIdx < 0) _augReviewIdx = 0;
+  
+  try {
+    const res = await fetch(`/api/hf_dataset_review?dataset_path=birlashtirilgan_dataset_augmented&idx=${_augReviewIdx}`);
+    if (!res.ok) {
+      const e = await res.json();
+      if (e.error) alert(e.error);
+      if (_augReviewIdx > 0 && dir > 0) _augReviewIdx -= 1;
+      return;
+    }
+    const d = await res.json();
+    document.getElementById('aug-rev-idx').textContent = `${d.idx + 1} / ${d.total}`;
+    document.getElementById('aug-rev-text').value = d.text || '';
+    
+    const audioEl = document.getElementById('aug-rev-audio');
+    if (d.audio_url) {
+      // Append timestamp to force reload
+      audioEl.src = d.audio_url + "&t=" + new Date().getTime();
+      audioEl.style.display = '';
+      audioEl.load();
+    } else {
+      audioEl.style.display = 'none';
+    }
+  } catch(e) {
+    console.log(e);
+  }
+}
+
+// Global variables to carry state
+let _state_last_jsonl_for_aug = "";
+
+// ── DARK / LIGHT MODE ──────────────────────────────────────
+function toggleTheme() {
+  var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  var newTheme = isDark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+  var icon  = document.getElementById('theme-icon');
+  var t = LANG[currentLang] || LANG.uz;
+  if (icon) icon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+}
+
+// Init
+(function() {
+  var savedTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  var icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  // Lang init — DOM tayyor bo'lganda
+  setLang(currentLang);
+
+  // Sahifa ochilganda pipeline ishlayotgan bo'lsa — davom ettirish
+  (async function checkOnLoad() {
+    try {
+      const r = await fetch('/api/progress');
+      const d = await r.json();
+      if (d.running) {
+        // Pipeline ishlayapti — UI ni running holatga o'tkaz
+        document.getElementById('start-btn').disabled = true;
+        setStatus('running', 'Ishlayapti...');
+        document.getElementById('progress-wrap').style.display = '';
+        // Tab 4 ga o'tish
+        switchTab(3);
+        // Polling ni davom ettirish
+        _pollTimer = setInterval(pollProgress, 2000);
+      } else if (d.done && (d.log || '').length > 0) {
+        // Tugagan — natijalarni ko'rsatish
+        document.getElementById('log-box').textContent = d.log || '';
+        document.getElementById('log-box').scrollTop = 999999;
+        document.getElementById('progress-wrap').style.display = '';
+        document.getElementById('progress-bar').style.width  = '100%';
+        document.getElementById('progress-pct').textContent  = '100%';
+        document.getElementById('progress-stage').textContent = '\u2705 Tugadi!';
+        setStatus('done', '\u2705 Tugadi!');
+        renderFileList(d.files || []);
+        if (d.notify) {
+          const nb = document.getElementById('notify-box');
+          nb.textContent = d.notify;
+          nb.style.display = '';
+        }
+        if (d.last_jsonl || d.last_csv) {
+          document.getElementById('hf-no-pipeline').style.display = 'none';
+          document.getElementById('hf-auto-info').style.display   = '';
+          if (d.last_jsonl)     document.getElementById('hf-jsonl-path').value = d.last_jsonl;
+          if (d.last_csv)       document.getElementById('hf-csv-path').value   = d.last_csv;
+          if (d.last_audio_dir) document.getElementById('hf-audio-path').value = d.last_audio_dir;
+        }
+      }
+      
+      // Load task states
+      pollTaskStatus();
+    } catch(e) {}
+  })();
+})();
+// ───────────────────────────────────────────────────────────
+
+</script>
+</body>
+</html>
