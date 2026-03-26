@@ -1011,7 +1011,7 @@ if __name__ == '__main__':
             pass
 
     print("\n" + "="*52)
-    print("  🤖 AIsha Pipeline — Flask Interface")
-    print("  👉 http://127.0.0.1:7861")
+    print("  AIsha Pipeline - Flask Interface")
+    print("  http://127.0.0.1:7861")
     print("="*52 + "\n")
     app.run(host='0.0.0.0', port=7861, debug=False, threaded=True)

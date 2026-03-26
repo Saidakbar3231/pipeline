@@ -1270,9 +1270,32 @@ tr:hover td{background:var(--a-bg);}
         <label>CPU yadro soni (num_proc)</label>
         <input type="number" id="aug-num-proc" value="16">
       </div>
-      <button class="btn-primary" onclick="startAugmentation()" style="width:100%;padding:12px;margin-bottom:12px;">
-        ⚙️ Augmentationni boshlash
-      </button>
+      
+      <div class="slider-wrap" style="margin-bottom:14px">
+        <label>Augmentatsiya ehtimolligi (%) <span style="color:var(--t3);text-transform:none;font-weight:400">(Necha foiz audioga shovqin qo'shilsin)</span></label>
+        <div class="slider-row">
+          <input type="range" id="aug-prob" min="0" max="100" value="100" step="5" oninput="document.getElementById('aug-prob-val').textContent=this.value+'%'">
+          <div class="slider-val" id="aug-prob-val">100%</div>
+        </div>
+      </div>
+      
+      <label class="check-item" style="margin-bottom: 12px;">
+        <input type="checkbox" id="aug-skip-checkbox">
+        <div><div class="check-label">⏭️ Augmentatsiyani o'tkazib yuborish (Skip)</div>
+             <div class="check-info">Shovqin qo'shmasdan shunchaki HF Dataset formatiga o'tkazish</div></div>
+      </label>
+      
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <button class="btn-secondary" onclick="startAugmentation('test')" style="flex:1;border-color:var(--a2);color:var(--a1)">
+            🧪 100 tasida Test qilish
+          </button>
+          <button class="btn-primary" onclick="startAugmentation('continue')" style="flex:1;background:var(--ok);box-shadow:none;">
+            ▶️ Qolganini davom ettirish
+          </button>
+          <button class="btn-secondary" onclick="startAugmentation('full')" style="flex:1;">
+            ⚙️ Barchasini Augment qilish
+          </button>
+      </div>
       <div class="status-badge" id="aug-status-badge"><div class="dot"></div><span id="aug-status-text">Tayyor</span></div>
       
       <div style="margin-top:16px;">
@@ -1307,7 +1330,13 @@ tr:hover td{background:var(--a-bg);}
     <div class="card">
       <div class="field">
         <label>Model nomi</label>
-        <input type="text" id="map-model-name" value="openai/whisper-large-v3">
+        <select id="map-model-name" style="width:100%; padding:9px; border-radius:8px; border:1.5px solid var(--bd2); background:var(--s1); font-family:var(--mono); font-size:.85rem; color:var(--t1);">
+          <option value="openai/whisper-tiny">openai/whisper-tiny (80 mel bins)</option>
+          <option value="openai/whisper-base">openai/whisper-base (80 mel bins)</option>
+          <option value="openai/whisper-small">openai/whisper-small (80 mel bins)</option>
+          <option value="openai/whisper-medium">openai/whisper-medium (80 mel bins)</option>
+          <option value="openai/whisper-large-v3" selected>openai/whisper-large-v3 (128 mel bins)</option>
+        </select>
       </div>
       <div class="field">
         <label>Chiqish papkasi (Output Dir)</label>
@@ -1353,10 +1382,23 @@ tr:hover td{background:var(--a-bg);}
           <button class="eye-btn" onclick="toggleEye('train-wandb-key',this)" tabindex="-1">👁</button>
         </div>
       </div>
+      <div class="field" style="margin-top: 12px;">
+        <label>🔑 HuggingFace Token (HF_TOKEN)</label>
+        <div class="pass-wrap">
+          <input type="password" id="train-hf-token" placeholder="hf_xxxx...">
+          <button class="eye-btn" onclick="toggleEye('train-hf-token',this)" tabindex="-1">👁</button>
+        </div>
+      </div>
       <div class="row">
         <div class="field">
           <label>Model</label>
-          <input type="text" id="train-model" value="openai/whisper-large-v3">
+          <select id="train-model" style="width:100%; padding:9px; border-radius:8px; border:1.5px solid var(--bd2); background:var(--s1); font-family:var(--mono); font-size:.85rem; color:var(--t1);">
+            <option value="openai/whisper-tiny">openai/whisper-tiny (80 mel bins)</option>
+            <option value="openai/whisper-base">openai/whisper-base (80 mel bins)</option>
+            <option value="openai/whisper-small">openai/whisper-small (80 mel bins)</option>
+            <option value="openai/whisper-medium">openai/whisper-medium (80 mel bins)</option>
+            <option value="openai/whisper-large-v3" selected>openai/whisper-large-v3 (128 mel bins)</option>
+          </select>
         </div>
         <div class="field">
           <label>Mapped Datasetlar (vergul bilan, papka nomlari)</label>
@@ -1364,10 +1406,6 @@ tr:hover td{background:var(--a-bg);}
         </div>
       </div>
       <div class="row">
-        <div class="field">
-          <label>O'chiriladigan ustunlar</label>
-          <input type="text" id="train-cols-rm" value="duration">
-        </div>
         <div class="field">
           <label>CPU (num_proc filter uchun)</label>
           <input type="number" id="train-num-proc" value="4">
@@ -1866,6 +1904,30 @@ function renderFileList(files) {
   });
 }
 
+// ─────────────────────────────────────────────
+// MODEL SELECT CHANGE HANDLERS
+// ─────────────────────────────────────────────
+document.getElementById('map-model-name').addEventListener('change', function() {
+  const modelName = this.value;
+  const modelSlug = modelName.split('/').pop().replace(/-/g, '_');
+  document.getElementById('map-output-dir').value = `full_mapping_dataset_${modelSlug}`;
+});
+
+document.getElementById('train-model').addEventListener('change', function() {
+  const modelName = this.value;
+  const modelSlug = modelName.split('/').pop().replace(/-/g, '_');
+  // Training uchun ham mos dataset va output dir
+  document.getElementById('train-ds-dirs').value = `full_mapping_dataset_${modelSlug}`;
+  document.getElementById('train-output').value = `./whisper_${modelSlug}_dv_v2`;
+});
+
+// Init on load
+document.addEventListener('DOMContentLoaded', function() {
+  // Trigger change events to set initial values
+  document.getElementById('map-model-name').dispatchEvent(new Event('change'));
+  document.getElementById('train-model').dispatchEvent(new Event('change'));
+});
+
 // Sahifa yuklanganda ZIP listni ko'rsatish
 loadZipList();
 
@@ -2197,13 +2259,22 @@ document.addEventListener('click', function(e) {
 // AUGMENTATION, MAPPING, TRAINING
 // ─────────────────────────────────────────────
 
-async function startAugmentation() {
+async function startAugmentation(mode = 'full') {
+  if (mode === 'test') {
+    _augReviewDataset = 'birlashtirilgan_dataset_test_out';
+  } else {
+    _augReviewDataset = 'birlashtirilgan_dataset_augmented';
+  }
+  _augReviewIdx = 0; // reset review on start
   try {
     const res = await fetch('/api/augmentation/start', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
+        mode: mode,
+        aug_prob: document.getElementById('aug-prob').value / 100.0,
         num_proc: document.getElementById('aug-num-proc').value,
+        skip: document.getElementById('aug-skip-checkbox').checked,
         last_jsonl: _state_last_jsonl_for_aug || document.getElementById('hf-jsonl-path')?.value,
         last_audio_dir: _state_last_audio_dir || document.getElementById('hf-audio-path')?.value
       })
@@ -2240,9 +2311,9 @@ async function startTraining() {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
         wandb_api_key: document.getElementById('train-wandb-key').value,
+        hf_token: document.getElementById('train-hf-token').value,
         model_name_or_path: document.getElementById('train-model').value,
         ds_dirs: document.getElementById('train-ds-dirs').value,
-        columns_to_remove: document.getElementById('train-cols-rm').value,
         num_proc: document.getElementById('train-num-proc').value,
         train_test_split: document.getElementById('train-split').value,
         output_dir: document.getElementById('train-output').value,
@@ -2332,12 +2403,14 @@ async function updateTaskStatus() {
 }
 
 let _augReviewIdx = 0;
+let _augReviewDataset = 'birlashtirilgan_dataset_augmented';
+
 async function doAugReview(dir) {
   _augReviewIdx += dir;
   if (_augReviewIdx < 0) _augReviewIdx = 0;
   
   try {
-    const res = await fetch(`/api/hf_dataset_review?dataset_path=birlashtirilgan_dataset_augmented&idx=${_augReviewIdx}`);
+    const res = await fetch(`/api/hf_dataset_review?dataset_path=${_augReviewDataset}&idx=${_augReviewIdx}`);
     if (!res.ok) {
       const e = await res.json();
       if (e.error) alert(e.error);
@@ -2363,7 +2436,7 @@ async function doAugReview(dir) {
 }
 
 // Global variables to carry state
-let _state_last_jsonl_for_aug = "";
+var _state_last_jsonl_for_aug = "";
 
 // ── DARK / LIGHT MODE ──────────────────────────────────────
 function toggleTheme() {

@@ -1,0 +1,16 @@
+﻿__pycache__/
+.venv/
+*.log
+*.wav
+*.tar.gz
+cloudflared-windows-amd64.exe
+cookie.txt
+birlashtirilgan_dataset*/
+full_mapping_dataset*/
+whisper*/
+musan/
+downloads/
+outputs/
+segments/
+uploads_tmp/
+wandb/
